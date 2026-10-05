@@ -1,14 +1,15 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="curso" content="cchooks:fund">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="cchooks:fund" name="curso"/>
 <title>Fundamentos · Hooks do Claude Code · INEMA.CLUB PRO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/aula.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="assets/aula.css" rel="stylesheet"/>
 <script>(function(){try{var m=document.querySelector('meta[name=curso]');var CK=(m&&m.content)||'v4:curso';var s=JSON.parse(localStorage.getItem(CK));if(s&&s.prefs&&s.prefs.theme)document.documentElement.setAttribute('data-theme',s.prefs.theme);}catch(e){}})();</script>
 <style>
   /* ---- roteador de página única ---- */
@@ -56,167 +57,153 @@
   #v-trilha footer{max-width:1080px;margin:0 auto;padding:6vh clamp(24px,5vw,60px) 12vh;color:var(--faint);font-size:14px;text-align:center;font-family:var(--serif);font-style:italic;border-top:1px solid var(--line)}
   @media(max-width:640px){#v-trilha .au{grid-template-columns:44px 1fr;gap:14px}#v-trilha .au .meta{grid-column:2;text-align:left;margin-top:6px}}
 </style>
-</head>
-<body>
+<link href="https://inematds.github.io/cchooks/curso.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/cchooks/en/curso.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/cchooks/es/curso.html" hreflang="es" rel="alternate"/></head>
+<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="curso.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/curso.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/curso.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <div class="bar"><div class="bar-inner">
-  <span class="brand"><a class="mark" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a><a class="course" href="landing.html">Hooks do Claude Code</a></span>
-  <a class="back" href="#trilha" style="display:none">← trilha</a>
-  <button id="pill" class="pill" style="display:none">0 lido</button>
-  <button id="revbtn">revisar <span id="revn">0</span></button>
-  <button id="jorbtn">jornada</button>
-  <button id="helpbtn" aria-label="Como o curso funciona">?</button>
-  <button id="prefsbtn" aria-label="Preferências de leitura">Aa</button>
-  <button id="themebtn">tema: escuro</button>
+<span class="brand"><a class="mark" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a><a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a><a class="course" href="landing.html">Hooks do Claude Code</a></span>
+<a class="back" href="#trilha" style="display:none">← trilha</a>
+<button class="pill" id="pill" style="display:none">0 lido</button>
+<button id="revbtn">revisar <span id="revn">0</span></button>
+<button id="jorbtn">jornada</button>
+<button aria-label="Como o curso funciona" id="helpbtn">?</button>
+<button aria-label="Preferências de leitura" id="prefsbtn">Aa</button>
+<button id="themebtn">tema: escuro</button>
 </div>
 <div class="subnav"><div class="subnav-inner">
-  <a href="curso.html#trilha" class="cur">01 Fundamentos</a>
-  <a href="curso-guardrails.html#trilha">02 Guardrails</a>
-  <a href="curso-automacao.html#trilha">03 Automação</a>
-  <a href="curso-time.html#trilha">04 Equipe &amp; CI</a>
+<a class="cur" href="curso.html#trilha">01 Fundamentos</a>
+<a href="curso-guardrails.html#trilha">02 Guardrails</a>
+<a href="curso-automacao.html#trilha">03 Automação</a>
+<a href="curso-time.html#trilha">04 Equipe &amp; CI</a>
 </div></div>
 </div>
-
 <!-- ===================== VIEW: TRILHA ===================== -->
 <section class="view" id="v-trilha">
-  <header class="t-hero"><div class="wrap">
-    <p class="crumb"><a href="landing.html">Hooks do Claude Code</a> / Trilha 01</p>
-    <p class="kicker">Trilha 01 · Fundamentos</p>
-    <h1>Fundamentos dos <em>hooks</em></h1>
-    <p class="lead">O que é um hook, os eventos que disparam cada um, onde tudo mora no <code style="font-family:var(--mono);font-size:.8em;color:var(--accent)">settings.json</code>, o JSON que chega — e como seu hook decide o que responder.</p>
-    <div class="statcards">
-      <div class="sc"><b>5</b><span>aulas</span></div>
-      <div class="sc"><b>~45</b><span>minutos</span></div>
-      <div class="sc"><b>iniciante</b><span>nível</span></div>
-    </div>
-  </div></header>
-
-  <section><div class="wrap">
-    <p class="eyebrow">Aulas desta trilha</p>
-    <h2>Da <em>ideia</em> ao hook que já responde</h2>
-    <div class="aulas">
-
-      <a class="au on" data-aula="1" href="#aula-1">
-        <div class="num">1</div>
-        <div>
-          <h3>Hooks: o essencial</h3>
-          <p>O que é um hook, os eventos, onde configurar, como bloquear o perigoso e ideias pra começar.</p>
-          <div class="prog"><i></i></div>
-        </div>
-        <div class="meta">5 seções · abrir →</div>
-      </a>
-
-      <a class="au on" data-aula="2" href="#aula-2">
-        <div class="num">2</div>
-        <div>
-          <h3>settings.json a fundo</h3>
-          <p>Os três lugares dos hooks, a anatomia evento→matcher→comando, os matchers e o que o hook recebe.</p>
-          <div class="prog"><i></i></div>
-        </div>
-        <div class="meta">4 seções · abrir →</div>
-      </a>
-
-      <a class="au on" data-aula="3" href="#aula-3">
-        <div class="num">3</div>
-        <div>
-          <h3>Os eventos, um por um</h3>
-          <p>O ciclo completo de uma tarefa, os eventos que existem e quem, entre eles, pode barrar de verdade.</p>
-          <div class="prog"><i></i></div>
-        </div>
-        <div class="meta">5 seções · abrir →</div>
-      </a>
-
-      <a class="au on" data-aula="4" href="#aula-4">
-        <div class="num">4</div>
-        <div>
-          <h3>O que o hook recebe</h3>
-          <p>O JSON que chega pelo stdin: os campos comuns, tool_input/tool_response e como ler com jq.</p>
-          <div class="prog"><i></i></div>
-        </div>
-        <div class="meta">4 seções · abrir →</div>
-      </a>
-
-      <a class="au on" data-aula="5" href="#aula-5">
-        <div class="num">5</div>
-        <div>
-          <h3>Como o hook responde</h3>
-          <p>Exit code ou JSON: decision, reason, e o permissionDecision que pede confirmação em vez de barrar.</p>
-          <div class="prog"><i></i></div>
-        </div>
-        <div class="meta">4 seções · abrir →</div>
-      </a>
-
-    </div>
-
-    <div class="nav">
-      <a class="dis" href="#">← início</a>
-      <a href="curso-guardrails.html#trilha">Trilha 02 · Guardrails →</a>
-    </div>
-  </div></section>
-
-  <footer><div class="wrap">Trilha 01 · Fundamentos · INEMA.CLUB PRO</div></footer>
-</section>
-
-<!-- ===================== VIEW: AULA 1 ===================== -->
-<section class="view" id="v-aula-1" data-aula="1">
-<header class="hero"><div class="hero-inner">
-  <div>
-    <p class="kicker">Trilha 01 · Aula 1 · Iniciante</p>
-    <h1>Hooks:<br>o <em>essencial</em></h1>
-    <p class="lead">Um hook é uma ordem automática: "toda vez que acontecer isto, rode aquilo". É como o Claude Code segue suas regras sozinho — sem depender de lembrar.</p>
-    <p class="cue"><span class="arw">↓</span> role para estudar</p>
-  </div>
-  <div class="herofig">
-    <svg viewBox="0 0 300 240" fill="none" aria-hidden="true">
-      <circle cx="60" cy="80" r="30" fill="none" stroke="#37324a" stroke-width="1.5"/>
-      <path class="pulse" d="M64 66 l-12 20 h10 l-4 16 14 -22 h-10 z" fill="#F2B45C"/>
-      <text x="60" y="132" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#948DA6">evento</text>
-      <path class="pulse" d="M96 80 H150" stroke="#7CE0C6" stroke-width="2"/><path d="M150 74 l10 6 -10 6z" fill="#7CE0C6"/>
-      <rect x="170" y="46" width="110" height="70" rx="12" fill="#15131d" stroke="#37324a" stroke-width="1.5"/>
-      <text x="184" y="76" font-family="Space Mono, monospace" font-size="12" fill="#7CE0C6">$ fmt</text>
-      <rect class="blink" x="184" y="86" width="9" height="14" fill="#7CE0C6"/>
-      <text x="225" y="132" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#948DA6">seu comando</text>
-      <text x="150" y="188" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="17" fill="#C7C2D0">quando isto → roda aquilo</text>
-    </svg>
-  </div>
+<header class="t-hero"><div class="wrap">
+<p class="crumb"><a href="landing.html">Hooks do Claude Code</a> / Trilha 01</p>
+<p class="kicker">Trilha 01 · Fundamentos</p>
+<h1>Fundamentos dos <em>hooks</em></h1>
+<p class="lead">O que é um hook, os eventos que disparam cada um, onde tudo mora no <code style="font-family:var(--mono);font-size:.8em;color:var(--accent)">settings.json</code>, o JSON que chega — e como seu hook decide o que responder.</p>
+<div class="statcards">
+<div class="sc"><b>5</b><span>aulas</span></div>
+<div class="sc"><b>~45</b><span>minutos</span></div>
+<div class="sc"><b>iniciante</b><span>nível</span></div>
+</div>
 </div></header>
-
+<section><div class="wrap">
+<p class="eyebrow">Aulas desta trilha</p>
+<h2>Da <em>ideia</em> ao hook que já responde</h2>
+<div class="aulas">
+<a class="au on" data-aula="1" href="#aula-1">
+<div class="num">1</div>
+<div>
+<h3>Hooks: o essencial</h3>
+<p>O que é um hook, os eventos, onde configurar, como bloquear o perigoso e ideias pra começar.</p>
+<div class="prog"><i></i></div>
+</div>
+<div class="meta">5 seções · abrir →</div>
+</a>
+<a class="au on" data-aula="2" href="#aula-2">
+<div class="num">2</div>
+<div>
+<h3>settings.json a fundo</h3>
+<p>Os três lugares dos hooks, a anatomia evento→matcher→comando, os matchers e o que o hook recebe.</p>
+<div class="prog"><i></i></div>
+</div>
+<div class="meta">4 seções · abrir →</div>
+</a>
+<a class="au on" data-aula="3" href="#aula-3">
+<div class="num">3</div>
+<div>
+<h3>Os eventos, um por um</h3>
+<p>O ciclo completo de uma tarefa, os eventos que existem e quem, entre eles, pode barrar de verdade.</p>
+<div class="prog"><i></i></div>
+</div>
+<div class="meta">5 seções · abrir →</div>
+</a>
+<a class="au on" data-aula="4" href="#aula-4">
+<div class="num">4</div>
+<div>
+<h3>O que o hook recebe</h3>
+<p>O JSON que chega pelo stdin: os campos comuns, tool_input/tool_response e como ler com jq.</p>
+<div class="prog"><i></i></div>
+</div>
+<div class="meta">4 seções · abrir →</div>
+</a>
+<a class="au on" data-aula="5" href="#aula-5">
+<div class="num">5</div>
+<div>
+<h3>Como o hook responde</h3>
+<p>Exit code ou JSON: decision, reason, e o permissionDecision que pede confirmação em vez de barrar.</p>
+<div class="prog"><i></i></div>
+</div>
+<div class="meta">4 seções · abrir →</div>
+</a>
+</div>
+<div class="nav">
+<a class="dis" href="#">← início</a>
+<a href="curso-guardrails.html#trilha">Trilha 02 · Guardrails →</a>
+</div>
+</div></section>
+<footer><div class="wrap">Trilha 01 · Fundamentos · INEMA.CLUB PRO</div></footer>
+</section>
+<!-- ===================== VIEW: AULA 1 ===================== -->
+<section class="view" data-aula="1" id="v-aula-1">
+<header class="hero"><div class="hero-inner">
+<div>
+<p class="kicker">Trilha 01 · Aula 1 · Iniciante</p>
+<h1>Hooks:<br/>o <em>essencial</em></h1>
+<p class="lead">Um hook é uma ordem automática: "toda vez que acontecer isto, rode aquilo". É como o Claude Code segue suas regras sozinho — sem depender de lembrar.</p>
+<p class="cue"><span class="arw">↓</span> role para estudar</p>
+</div>
+<div class="herofig">
+<svg aria-hidden="true" fill="none" viewbox="0 0 300 240">
+<circle cx="60" cy="80" fill="none" r="30" stroke="#37324a" stroke-width="1.5"></circle>
+<path class="pulse" d="M64 66 l-12 20 h10 l-4 16 14 -22 h-10 z" fill="#F2B45C"></path>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="10" text-anchor="middle" x="60" y="132">evento</text>
+<path class="pulse" d="M96 80 H150" stroke="#7CE0C6" stroke-width="2"></path><path d="M150 74 l10 6 -10 6z" fill="#7CE0C6"></path>
+<rect fill="#15131d" height="70" rx="12" stroke="#37324a" stroke-width="1.5" width="110" x="170" y="46"></rect>
+<text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="12" x="184" y="76">$ fmt</text>
+<rect class="blink" fill="#7CE0C6" height="14" width="9" x="184" y="86"></rect>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="10" text-anchor="middle" x="225" y="132">seu comando</text>
+<text fill="#C7C2D0" font-family="Newsreader, serif" font-size="17" font-style="italic" text-anchor="middle" x="150" y="188">quando isto → roda aquilo</text>
+</svg>
+</div>
+</div></header>
 <div class="layout">
-  <div class="col">
-    <section class="step" data-fig="1">
-      <h2><span class="n">01</span> O que é um hook</h2>
-      <p>Um hook é uma <b>ordem automática</b> que você dá ao Claude Code: "toda vez que acontecer <b>isto</b>, rode <b>aquilo</b>". O <b>isto</b> é um momento (um evento); o <b>aquilo</b> é um comando seu — um script, um formatador, um aviso. O Claude dispara sozinho, sem você pedir de novo.</p>
-      <p>Sem hook, você repete as mesmas instruções ("formata o código", "não roda isso") a cada sessão, e torce pra elas serem seguidas. Com hook, a regra vira <b>parte do ambiente</b>: automática, e o mesmo comportamento toda vez.</p>
-      <div class="mobfig" data-mobfig="1"></div>
-      <div class="quiz" data-answer="b">
-        <p class="qk">Teste-se</p>
-        <p class="q">Um hook, na prática, é:</p>
-        <button class="opt" data-k="a">um tema visual novo do editor</button>
-        <button class="opt" data-k="b" data-fb="É isso: um evento dispara um comando seu. Não é tema visual nem modelo de IA.">uma ordem automática: quando um evento acontece, roda um comando seu</button>
-        <button class="opt" data-k="c">um modelo de IA mais rápido</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s1">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="2">
-      <h2><span class="n">02</span> Os momentos (eventos)</h2>
-      <p>Cada hook se pendura num <b>evento</b> — um momento do trabalho do Claude. Os que mais importam pra começar:</p>
-      <ul>
-        <li><b class="gterm" tabindex="0" data-def="Evento de hook que dispara ANTES de o Claude usar uma ferramenta. Pode barrar a ação saindo com exit 2.">PreToolUse</b> — <i>antes</i> do Claude usar uma ferramenta (ex.: antes de rodar um comando no terminal).</li>
-        <li><b class="gterm" tabindex="0" data-def="Evento de hook que dispara DEPOIS de uma ferramenta rodar. Bom para formatar o arquivo recém-editado.">PostToolUse</b> — <i>depois</i> (ex.: formatar o arquivo assim que ele é editado).</li>
-        <li><b>UserPromptSubmit</b> — quando <i>você</i> envia uma mensagem.</li>
-        <li><b>Stop</b> — quando o Claude <i>termina</i> de responder.</li>
-        <li><b>SessionStart</b> — quando a sessão <i>começa</i> (ótimo pra injetar contexto do projeto).</li>
-      </ul>
-      <p>Cada evento entrega ao seu comando os <b>detalhes</b> do que está acontecendo (qual ferramenta, qual arquivo) em JSON pela entrada padrão. Seu comando lê isso e decide o que fazer.</p>
-      <div class="mobfig" data-mobfig="2"></div>
-      <button class="readbtn" data-read="s2">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="3">
-      <h2><span class="n">03</span> Onde eles moram: settings.json</h2>
-      <p>Hooks vivem no <code>settings.json</code> — no projeto (<code>.claude/settings.json</code>) ou global (<code>~/.claude/settings.json</code>). Você diz o <b>evento</b>, um <b>matcher</b> (em qual ferramenta pega) e o <b>comando</b>:</p>
-      <pre><span class="c">// .claude/settings.json — formata todo arquivo editado</span>
+<div class="col">
+<section class="step" data-fig="1">
+<h2><span class="n">01</span> O que é um hook</h2>
+<p>Um hook é uma <b>ordem automática</b> que você dá ao Claude Code: "toda vez que acontecer <b>isto</b>, rode <b>aquilo</b>". O <b>isto</b> é um momento (um evento); o <b>aquilo</b> é um comando seu — um script, um formatador, um aviso. O Claude dispara sozinho, sem você pedir de novo.</p>
+<p>Sem hook, você repete as mesmas instruções ("formata o código", "não roda isso") a cada sessão, e torce pra elas serem seguidas. Com hook, a regra vira <b>parte do ambiente</b>: automática, e o mesmo comportamento toda vez.</p>
+<div class="mobfig" data-mobfig="1"></div>
+<div class="quiz" data-answer="b">
+<p class="qk">Teste-se</p>
+<p class="q">Um hook, na prática, é:</p>
+<button class="opt" data-k="a">um tema visual novo do editor</button>
+<button class="opt" data-fb="É isso: um evento dispara um comando seu. Não é tema visual nem modelo de IA." data-k="b">uma ordem automática: quando um evento acontece, roda um comando seu</button>
+<button class="opt" data-k="c">um modelo de IA mais rápido</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s1">marcar como lido</button>
+</section>
+<section class="step" data-fig="2">
+<h2><span class="n">02</span> Os momentos (eventos)</h2>
+<p>Cada hook se pendura num <b>evento</b> — um momento do trabalho do Claude. Os que mais importam pra começar:</p>
+<ul>
+<li><b class="gterm" data-def="Evento de hook que dispara ANTES de o Claude usar uma ferramenta. Pode barrar a ação saindo com exit 2." tabindex="0">PreToolUse</b> — <i>antes</i> do Claude usar uma ferramenta (ex.: antes de rodar um comando no terminal).</li>
+<li><b class="gterm" data-def="Evento de hook que dispara DEPOIS de uma ferramenta rodar. Bom para formatar o arquivo recém-editado." tabindex="0">PostToolUse</b> — <i>depois</i> (ex.: formatar o arquivo assim que ele é editado).</li>
+<li><b>UserPromptSubmit</b> — quando <i>você</i> envia uma mensagem.</li>
+<li><b>Stop</b> — quando o Claude <i>termina</i> de responder.</li>
+<li><b>SessionStart</b> — quando a sessão <i>começa</i> (ótimo pra injetar contexto do projeto).</li>
+</ul>
+<p>Cada evento entrega ao seu comando os <b>detalhes</b> do que está acontecendo (qual ferramenta, qual arquivo) em JSON pela entrada padrão. Seu comando lê isso e decide o que fazer.</p>
+<div class="mobfig" data-mobfig="2"></div>
+<button class="readbtn" data-read="s2">marcar como lido</button>
+</section>
+<section class="step" data-fig="3">
+<h2><span class="n">03</span> Onde eles moram: settings.json</h2>
+<p>Hooks vivem no <code>settings.json</code> — no projeto (<code>.claude/settings.json</code>) ou global (<code>~/.claude/settings.json</code>). Você diz o <b>evento</b>, um <b>matcher</b> (em qual ferramenta pega) e o <b>comando</b>:</p>
+<pre><span class="c">// .claude/settings.json — formata todo arquivo editado</span>
 {
   <span class="k">"hooks"</span>: {
     <span class="k">"PostToolUse"</span>: [
@@ -229,61 +216,58 @@
     ]
   }
 }</pre>
-      <p>Leia de dentro pra fora: <b>no evento</b> PostToolUse, <b>quando</b> a ferramenta for Edit ou Write, <b>rode</b> o comando. Só isso — três camadas: evento → matcher → comando.</p>
-      <div class="mobfig" data-mobfig="3"></div>
-      <div class="quiz" data-answer="c">
-        <p class="qk">Teste-se</p>
-        <p class="q">O <code>matcher</code> "Edit|Write" serve pra:</p>
-        <button class="opt" data-k="a">escolher a cor do hook</button>
-        <button class="opt" data-k="b">rodar o comando duas vezes</button>
-        <button class="opt" data-k="c" data-fb="O matcher filtra por ferramenta; 'Edit|Write' pega edição ou escrita de arquivo.">dizer em quais ferramentas o hook pega</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s3">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="4">
-      <h2><span class="n">04</span> Um hook que protege</h2>
-      <p>No <b>PreToolUse</b>, seu comando pode <b>bloquear</b> a ação antes dela rodar. Se o comando <b>sai com código 2</b>, o Claude não executa aquilo — e a mensagem que você imprime vira o <b>motivo</b> mostrado a ele. É assim que você barra o perigoso (um <code>rm -rf</code>, um push na main) antes de acontecer.</p>
-      <pre><span class="c"># bloqueia rm -rf; recebe o comando por stdin (JSON)</span>
+<p>Leia de dentro pra fora: <b>no evento</b> PostToolUse, <b>quando</b> a ferramenta for Edit ou Write, <b>rode</b> o comando. Só isso — três camadas: evento → matcher → comando.</p>
+<div class="mobfig" data-mobfig="3"></div>
+<div class="quiz" data-answer="c">
+<p class="qk">Teste-se</p>
+<p class="q">O <code>matcher</code> "Edit|Write" serve pra:</p>
+<button class="opt" data-k="a">escolher a cor do hook</button>
+<button class="opt" data-k="b">rodar o comando duas vezes</button>
+<button class="opt" data-fb="O matcher filtra por ferramenta; 'Edit|Write' pega edição ou escrita de arquivo." data-k="c">dizer em quais ferramentas o hook pega</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s3">marcar como lido</button>
+</section>
+<section class="step" data-fig="4">
+<h2><span class="n">04</span> Um hook que protege</h2>
+<p>No <b>PreToolUse</b>, seu comando pode <b>bloquear</b> a ação antes dela rodar. Se o comando <b>sai com código 2</b>, o Claude não executa aquilo — e a mensagem que você imprime vira o <b>motivo</b> mostrado a ele. É assim que você barra o perigoso (um <code>rm -rf</code>, um push na main) antes de acontecer.</p>
+<pre><span class="c"># bloqueia rm -rf; recebe o comando por stdin (JSON)</span>
 grep -q "rm -rf" &amp;&amp; { echo "bloqueado: comando destrutivo" &gt;&amp;2; exit 2; }
 exit 0</pre>
-      <p>Exit <code>0</code> = pode seguir. Exit <code>2</code> = barra e devolve o motivo. Simples e poderoso: você transforma "por favor não faça" numa <b>trava real</b>.</p>
-      <div class="mobfig" data-mobfig="4"></div>
-      <div class="quiz" data-answer="c">
-        <p class="qk">Teste-se</p>
-        <p class="q">Para o hook PreToolUse <i>barrar</i> um comando, ele deve sair com código:</p>
-        <button class="opt" data-k="a">0</button>
-        <button class="opt" data-k="b">1</button>
-        <button class="opt" data-k="c" data-fb="exit 2 barra a ação, e o que você imprime no stderr vira o motivo. exit 0 libera.">2</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s4">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="5">
-      <h2><span class="n">05</span> Ideias pra começar</h2>
-      <p>Você não precisa de muitos. Comece com <b>um</b> hook que te tire uma preocupação repetida da cabeça:</p>
-      <ul>
-        <li><b>Formatar ao salvar</b> — PostToolUse em Edit/Write roda o formatador. Nunca mais código torto.</li>
-        <li><b>Avisar quando terminar</b> — Stop dispara uma notificação ou um som.</li>
-        <li><b>Registrar comandos</b> — PreToolUse em Bash grava num log tudo que foi rodado.</li>
-        <li><b>Injetar as regras do projeto</b> — SessionStart imprime seu CLAUDE.md, e o Claude já começa alinhado.</li>
-      </ul>
-      <p>O melhor hook é o mais chato de fazer na mão. Automatize <b>esse</b> primeiro.</p>
-      <details>
-        <summary>Indo mais fundo</summary>
-        <p>Além do exit code, hooks podem devolver <b>JSON</b> pela saída (uma decisão de aprovar/bloquear com motivo), usar <b>matchers</b> mais finos, e existem outros eventos: <code>SubagentStop</code>, <code>Notification</code>, <code>PreCompact</code>, <code>SessionEnd</code>. Continua nas próximas aulas.</p>
-      </details>
-      <div class="mobfig" data-mobfig="5"></div>
-      <button class="readbtn" data-read="s5">marcar como lido</button>
-    </section>
-
-    <section class="practice" data-practice="p1">
-      <p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
-      <h3 class="ph">Seu primeiro hook: registrar comandos</h3>
-      <p class="pgoal">Faça o Claude gravar cada comando num arquivo — e veja funcionar. Uns 5 minutos, e seguro: o hook só <b>observa</b> (sai com <code>exit 0</code>), não bloqueia nada.</p>
-      <div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
+<p>Exit <code>0</code> = pode seguir. Exit <code>2</code> = barra e devolve o motivo. Simples e poderoso: você transforma "por favor não faça" numa <b>trava real</b>.</p>
+<div class="mobfig" data-mobfig="4"></div>
+<div class="quiz" data-answer="c">
+<p class="qk">Teste-se</p>
+<p class="q">Para o hook PreToolUse <i>barrar</i> um comando, ele deve sair com código:</p>
+<button class="opt" data-k="a">0</button>
+<button class="opt" data-k="b">1</button>
+<button class="opt" data-fb="exit 2 barra a ação, e o que você imprime no stderr vira o motivo. exit 0 libera." data-k="c">2</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s4">marcar como lido</button>
+</section>
+<section class="step" data-fig="5">
+<h2><span class="n">05</span> Ideias pra começar</h2>
+<p>Você não precisa de muitos. Comece com <b>um</b> hook que te tire uma preocupação repetida da cabeça:</p>
+<ul>
+<li><b>Formatar ao salvar</b> — PostToolUse em Edit/Write roda o formatador. Nunca mais código torto.</li>
+<li><b>Avisar quando terminar</b> — Stop dispara uma notificação ou um som.</li>
+<li><b>Registrar comandos</b> — PreToolUse em Bash grava num log tudo que foi rodado.</li>
+<li><b>Injetar as regras do projeto</b> — SessionStart imprime seu CLAUDE.md, e o Claude já começa alinhado.</li>
+</ul>
+<p>O melhor hook é o mais chato de fazer na mão. Automatize <b>esse</b> primeiro.</p>
+<details>
+<summary>Indo mais fundo</summary>
+<p>Além do exit code, hooks podem devolver <b>JSON</b> pela saída (uma decisão de aprovar/bloquear com motivo), usar <b>matchers</b> mais finos, e existem outros eventos: <code>SubagentStop</code>, <code>Notification</code>, <code>PreCompact</code>, <code>SessionEnd</code>. Continua nas próximas aulas.</p>
+</details>
+<div class="mobfig" data-mobfig="5"></div>
+<button class="readbtn" data-read="s5">marcar como lido</button>
+</section>
+<section class="practice" data-practice="p1">
+<p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
+<h3 class="ph">Seu primeiro hook: registrar comandos</h3>
+<p class="pgoal">Faça o Claude gravar cada comando num arquivo — e veja funcionar. Uns 5 minutos, e seguro: o hook só <b>observa</b> (sai com <code>exit 0</code>), não bloqueia nada.</p>
+<div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
   <span class="k">"hooks"</span>: {
     <span class="k">"PreToolUse"</span>: [
       {
@@ -295,80 +279,77 @@ exit 0</pre>
     ]
   }
 }</pre></div>
-      <ol class="psteps">
-        <li><label><input type="checkbox" data-ptask="1"> Crie o arquivo <code>.claude/settings.json</code> na raiz do seu projeto.</label></li>
-        <li><label><input type="checkbox" data-ptask="2"> Cole o bloco acima e salve.</label></li>
-        <li><label><input type="checkbox" data-ptask="3"> Peça ao Claude pra rodar um comando qualquer (ex.: <code>ls</code>).</label></li>
-        <li><label><input type="checkbox" data-ptask="4"> No terminal, rode <code>cat .claude/cmd.log</code>. Apareceu o que o hook recebeu?</label></li>
-      </ol>
-      <p class="pdone">✓ Pronto: seu primeiro hook rodou sozinho. É exatamente isto — <b>quando isto → roda aquilo</b>. Nas próximas aulas ele fica mais esperto: formatar, avisar, barrar o perigoso.</p>
-    </section>
-  </div>
-
-  <aside class="rail"><div class="railsticky">
-    <div class="figstage">
-      <div class="fig on" data-fig="1" data-cap="<b>Fig.</b> evento dispara seu comando">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <circle cx="46" cy="90" r="26" fill="none" stroke="#37324a" stroke-width="1.5"/>
-          <path class="breathe" d="M50 78 l-10 18 h9 l-4 14 12 -20 h-9 z" fill="#F2B45C"/>
-          <text x="46" y="134" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#948DA6">evento</text>
-          <path class="breathe" d="M78 90 H140" stroke="#7CE0C6" stroke-width="2"/><path d="M140 84 l10 6 -10 6z" fill="#7CE0C6"/>
-          <rect x="158" y="70" width="46" height="40" rx="9" fill="#221f2e" stroke="#37324a" stroke-width="1.5"/>
-          <text x="181" y="94" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#7CE0C6">cmd</text>
-          <text x="181" y="134" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#948DA6">comando</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="2" data-cap="<b>Fig.</b> os momentos: Pre · tool · Post · Stop">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <line x1="24" y1="100" x2="196" y2="100" stroke="#37324a" stroke-width="1.5"/>
-          <circle cx="34" cy="100" r="4" fill="#948DA6"/><text x="34" y="122" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#948DA6">você</text>
-          <circle class="breathe" cx="88" cy="100" r="5" fill="#7CE0C6"/><text x="88" y="84" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#7CE0C6">Pre</text>
-          <rect x="102" y="92" width="26" height="16" rx="4" fill="#221f2e" stroke="#37324a"/><text x="115" y="104" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#C7C2D0">tool</text>
-          <circle class="breathe" cx="150" cy="100" r="5" fill="#7CE0C6" style="animation-delay:.5s"/><text x="150" y="84" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#7CE0C6">Post</text>
-          <circle class="breathe" cx="190" cy="100" r="5" fill="#F2B45C" style="animation-delay:1s"/><text x="190" y="122" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#F2B45C">Stop</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="3" data-cap="<b>Fig.</b> settings.json: evento → matcher → comando">
-        <svg viewBox="0 0 220 210" fill="none" aria-hidden="true">
-          <rect x="26" y="18" width="140" height="26" rx="7" fill="#221f2e" stroke="#37324a"/><text x="40" y="35" font-family="Space Mono" font-size="11" fill="#7CE0C6">"hooks"</text>
-          <path d="M40 44 V60 H60" stroke="#37324a" stroke-width="1.5"/>
-          <rect x="60" y="62" width="150" height="26" rx="7" fill="#221f2e" stroke="#37324a"/><text x="74" y="79" font-family="Space Mono" font-size="11" fill="#C7C2D0">"PostToolUse"</text>
-          <path d="M74 88 V104 H94" stroke="#37324a" stroke-width="1.5"/>
-          <rect x="94" y="106" width="116" height="26" rx="7" fill="#221f2e" stroke="#37324a"/><text x="108" y="123" font-family="Space Mono" font-size="10" fill="#948DA6">matcher</text>
-          <path d="M108 132 V148 H128" stroke="#37324a" stroke-width="1.5"/>
-          <rect class="breathe" x="128" y="150" width="82" height="26" rx="7" fill="none" stroke="#7CE0C6"/><text x="169" y="167" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#7CE0C6">command</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="4" data-cap="<b>Fig.</b> PreToolUse + exit 2 = barrado">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="16" y="84" width="70" height="32" rx="8" fill="#221f2e" stroke="#37324a"/><text x="51" y="104" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#C7C2D0">rm -rf</text>
-          <path d="M88 100 H120" stroke="#37324a" stroke-width="2"/>
-          <line x1="132" y1="60" x2="132" y2="140" stroke="#F2B45C" stroke-width="3" stroke-dasharray="4 5"/>
-          <path class="breathe" d="M120 88 l24 24 M144 88 l-24 24" stroke="#F2B45C" stroke-width="3" stroke-linecap="round"/>
-          <text x="150" y="104" font-family="Space Mono" font-size="11" fill="#F2B45C">exit 2</text>
-          <text x="110" y="170" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="13" fill="#948DA6">barrado antes de rodar</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="5" data-cap="<b>Fig.</b> comece com um hook">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="24" y="30" width="76" height="34" rx="8" fill="none" stroke="#7CE0C6"/><text x="62" y="51" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">formatar</text>
-          <rect class="breathe" x="120" y="30" width="76" height="34" rx="8" fill="none" stroke="#7CE0C6" style="animation-delay:.3s"/><text x="158" y="51" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">avisar</text>
-          <rect class="breathe" x="24" y="78" width="76" height="34" rx="8" fill="none" stroke="#F2B45C" style="animation-delay:.6s"/><text x="62" y="99" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">logar</text>
-          <rect class="breathe" x="120" y="78" width="76" height="34" rx="8" fill="none" stroke="#F2B45C" style="animation-delay:.9s"/><text x="158" y="99" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">contexto</text>
-          <text x="110" y="150" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="14" fill="#C7C2D0">comece com um</text>
-        </svg>
-      </div>
-    </div>
-    <p class="railcap"></p>
-    <div class="steps-ind"></div>
-    <p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão — ele aparece em "revisar".</p>
-  </div></aside>
+<ol class="psteps">
+<li><label><input data-ptask="1" type="checkbox"/> Crie o arquivo <code>.claude/settings.json</code> na raiz do seu projeto.</label></li>
+<li><label><input data-ptask="2" type="checkbox"/> Cole o bloco acima e salve.</label></li>
+<li><label><input data-ptask="3" type="checkbox"/> Peça ao Claude pra rodar um comando qualquer (ex.: <code>ls</code>).</label></li>
+<li><label><input data-ptask="4" type="checkbox"/> No terminal, rode <code>cat .claude/cmd.log</code>. Apareceu o que o hook recebeu?</label></li>
+</ol>
+<p class="pdone">✓ Pronto: seu primeiro hook rodou sozinho. É exatamente isto — <b>quando isto → roda aquilo</b>. Nas próximas aulas ele fica mais esperto: formatar, avisar, barrar o perigoso.</p>
+</section>
 </div>
-
+<aside class="rail"><div class="railsticky">
+<div class="figstage">
+<div class="fig on" data-cap="&lt;b&gt;Fig.&lt;/b&gt; evento dispara seu comando" data-fig="1">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<circle cx="46" cy="90" fill="none" r="26" stroke="#37324a" stroke-width="1.5"></circle>
+<path class="breathe" d="M50 78 l-10 18 h9 l-4 14 12 -20 h-9 z" fill="#F2B45C"></path>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="46" y="134">evento</text>
+<path class="breathe" d="M78 90 H140" stroke="#7CE0C6" stroke-width="2"></path><path d="M140 84 l10 6 -10 6z" fill="#7CE0C6"></path>
+<rect fill="#221f2e" height="40" rx="9" stroke="#37324a" stroke-width="1.5" width="46" x="158" y="70"></rect>
+<text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="10" text-anchor="middle" x="181" y="94">cmd</text>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="181" y="134">comando</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; os momentos: Pre · tool · Post · Stop" data-fig="2">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<line stroke="#37324a" stroke-width="1.5" x1="24" x2="196" y1="100" y2="100"></line>
+<circle cx="34" cy="100" fill="#948DA6" r="4"></circle><text fill="#948DA6" font-family="Space Mono" font-size="8" text-anchor="middle" x="34" y="122">você</text>
+<circle class="breathe" cx="88" cy="100" fill="#7CE0C6" r="5"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="8" text-anchor="middle" x="88" y="84">Pre</text>
+<rect fill="#221f2e" height="16" rx="4" stroke="#37324a" width="26" x="102" y="92"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="8" text-anchor="middle" x="115" y="104">tool</text>
+<circle class="breathe" cx="150" cy="100" fill="#7CE0C6" r="5" style="animation-delay:.5s"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="8" text-anchor="middle" x="150" y="84">Post</text>
+<circle class="breathe" cx="190" cy="100" fill="#F2B45C" r="5" style="animation-delay:1s"></circle><text fill="#F2B45C" font-family="Space Mono" font-size="8" text-anchor="middle" x="190" y="122">Stop</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; settings.json: evento → matcher → comando" data-fig="3">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 210">
+<rect fill="#221f2e" height="26" rx="7" stroke="#37324a" width="140" x="26" y="18"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="11" x="40" y="35">"hooks"</text>
+<path d="M40 44 V60 H60" stroke="#37324a" stroke-width="1.5"></path>
+<rect fill="#221f2e" height="26" rx="7" stroke="#37324a" width="150" x="60" y="62"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="11" x="74" y="79">"PostToolUse"</text>
+<path d="M74 88 V104 H94" stroke="#37324a" stroke-width="1.5"></path>
+<rect fill="#221f2e" height="26" rx="7" stroke="#37324a" width="116" x="94" y="106"></rect><text fill="#948DA6" font-family="Space Mono" font-size="10" x="108" y="123">matcher</text>
+<path d="M108 132 V148 H128" stroke="#37324a" stroke-width="1.5"></path>
+<rect class="breathe" fill="none" height="26" rx="7" stroke="#7CE0C6" width="82" x="128" y="150"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" text-anchor="middle" x="169" y="167">command</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; PreToolUse + exit 2 = barrado" data-fig="4">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="#221f2e" height="32" rx="8" stroke="#37324a" width="70" x="16" y="84"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="10" text-anchor="middle" x="51" y="104">rm -rf</text>
+<path d="M88 100 H120" stroke="#37324a" stroke-width="2"></path>
+<line stroke="#F2B45C" stroke-dasharray="4 5" stroke-width="3" x1="132" x2="132" y1="60" y2="140"></line>
+<path class="breathe" d="M120 88 l24 24 M144 88 l-24 24" stroke="#F2B45C" stroke-linecap="round" stroke-width="3"></path>
+<text fill="#F2B45C" font-family="Space Mono" font-size="11" x="150" y="104">exit 2</text>
+<text fill="#948DA6" font-family="Newsreader, serif" font-size="13" font-style="italic" text-anchor="middle" x="110" y="170">barrado antes de rodar</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; comece com um hook" data-fig="5">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="34" rx="8" stroke="#7CE0C6" width="76" x="24" y="30"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="62" y="51">formatar</text>
+<rect class="breathe" fill="none" height="34" rx="8" stroke="#7CE0C6" style="animation-delay:.3s" width="76" x="120" y="30"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="158" y="51">avisar</text>
+<rect class="breathe" fill="none" height="34" rx="8" stroke="#F2B45C" style="animation-delay:.6s" width="76" x="24" y="78"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="62" y="99">logar</text>
+<rect class="breathe" fill="none" height="34" rx="8" stroke="#F2B45C" style="animation-delay:.9s" width="76" x="120" y="78"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="158" y="99">contexto</text>
+<text fill="#C7C2D0" font-family="Newsreader, serif" font-size="14" font-style="italic" text-anchor="middle" x="110" y="150">comece com um</text>
+</svg>
+</div>
+</div>
+<p class="railcap"></p>
+<div class="steps-ind"></div>
+<p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão — ele aparece em "revisar".</p>
+</div></aside>
+</div>
 <nav class="lnav"><a href="#trilha">← trilha</a><a href="#aula-2">Aula 2 · settings.json a fundo →</a></nav>
 <footer>Aula 1 de 5 · Trilha 01 · Fundamentos · INEMA.CLUB PRO</footer>
-
-<script type="application/json" id="cards-1">
+<script id="cards-1" type="application/json">
 [
   {"front":"O que é um hook no Claude Code?","back":"Uma ordem automática: quando um evento acontece, roda um comando seu."},
   {"front":"Qual evento roda DEPOIS de editar um arquivo?","back":"PostToolUse."},
@@ -379,56 +360,53 @@ exit 0</pre>
 ]
 </script>
 </section>
-
 <!-- ===================== VIEW: AULA 2 ===================== -->
-<section class="view" id="v-aula-2" data-aula="2">
+<section class="view" data-aula="2" id="v-aula-2">
 <header class="hero"><div class="hero-inner">
-  <div>
-    <p class="kicker">Trilha 01 · Aula 2 · Iniciante</p>
-    <h1>settings.json<br><em>a fundo</em></h1>
-    <p class="lead">Onde os hooks moram, como cada um é montado, e o que o Claude entrega pro seu comando na hora de rodar.</p>
-    <p class="cue"><span class="arw">↓</span> role para estudar</p>
-  </div>
-  <div class="herofig">
-    <svg viewBox="0 0 300 240" fill="none" aria-hidden="true">
-      <rect x="60" y="40" width="180" height="40" rx="10" fill="#15131d" stroke="#37324a" stroke-width="1.5"/>
-      <text x="76" y="65" font-family="Space Mono, monospace" font-size="12" fill="#948DA6">~/.claude/</text>
-      <rect x="60" y="92" width="180" height="40" rx="10" fill="#15131d" stroke="#37324a" stroke-width="1.5"/>
-      <text x="76" y="117" font-family="Space Mono, monospace" font-size="12" fill="#7CE0C6">.claude/</text>
-      <rect class="pulse" x="60" y="144" width="180" height="40" rx="10" fill="#15131d" stroke="#37324a" stroke-width="1.5"/>
-      <text x="76" y="169" font-family="Space Mono, monospace" font-size="12" fill="#F2B45C">.local.json</text>
-      <text x="150" y="212" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="15" fill="#C7C2D0">o mais específico ganha</text>
-    </svg>
-  </div>
+<div>
+<p class="kicker">Trilha 01 · Aula 2 · Iniciante</p>
+<h1>settings.json<br/><em>a fundo</em></h1>
+<p class="lead">Onde os hooks moram, como cada um é montado, e o que o Claude entrega pro seu comando na hora de rodar.</p>
+<p class="cue"><span class="arw">↓</span> role para estudar</p>
+</div>
+<div class="herofig">
+<svg aria-hidden="true" fill="none" viewbox="0 0 300 240">
+<rect fill="#15131d" height="40" rx="10" stroke="#37324a" stroke-width="1.5" width="180" x="60" y="40"></rect>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="12" x="76" y="65">~/.claude/</text>
+<rect fill="#15131d" height="40" rx="10" stroke="#37324a" stroke-width="1.5" width="180" x="60" y="92"></rect>
+<text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="12" x="76" y="117">.claude/</text>
+<rect class="pulse" fill="#15131d" height="40" rx="10" stroke="#37324a" stroke-width="1.5" width="180" x="60" y="144"></rect>
+<text fill="#F2B45C" font-family="Space Mono, monospace" font-size="12" x="76" y="169">.local.json</text>
+<text fill="#C7C2D0" font-family="Newsreader, serif" font-size="15" font-style="italic" text-anchor="middle" x="150" y="212">o mais específico ganha</text>
+</svg>
+</div>
 </div></header>
-
 <div class="layout">
-  <div class="col">
-    <section class="step" data-fig="1">
-      <h2><span class="n">01</span> Três lugares pros hooks</h2>
-      <p>Um hook pode viver em três arquivos, e todos valem ao mesmo tempo:</p>
-      <ul>
-        <li><b>Global</b> — <code>~/.claude/settings.json</code>. Vale pra <b>todos</b> os seus projetos.</li>
-        <li><b>Projeto</b> — <code>.claude/settings.json</code>. Vai pro Git; <b>todo o time</b> herda.</li>
-        <li><b>Local</b> — <code>.claude/settings.local.json</code>. Fica no <code>.gitignore</code>; é <b>só seu</b>.</li>
-      </ul>
-      <p>Quando há conflito, o <b>mais específico ganha</b>: local sobrepõe projeto, que sobrepõe global. Regra prática: o que é do time vai no <code>.claude/settings.json</code>; o que é gosto seu vai no <code>.local.json</code>.</p>
-      <div class="mobfig" data-mobfig="1"></div>
-      <div class="quiz" data-answer="c">
-        <p class="qk">Teste-se</p>
-        <p class="q">Qual arquivo é pessoal e NÃO vai pro Git?</p>
-        <button class="opt" data-k="a">~/.claude/settings.json</button>
-        <button class="opt" data-k="b">.claude/settings.json</button>
-        <button class="opt" data-k="c" data-fb="O .local.json fica no .gitignore, é só seu. Os outros dois vão pro time (projeto) ou pra todos (global).">.claude/settings.local.json</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s1">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="2">
-      <h2><span class="n">02</span> Anatomia de um hook</h2>
-      <p>Todo hook tem a mesma forma de bonecas russas: o <b>evento</b> guarda uma lista; cada item tem um <b>matcher</b> e uma lista de <b>hooks</b>; cada hook é um <b>comando</b>.</p>
-      <pre>{
+<div class="col">
+<section class="step" data-fig="1">
+<h2><span class="n">01</span> Três lugares pros hooks</h2>
+<p>Um hook pode viver em três arquivos, e todos valem ao mesmo tempo:</p>
+<ul>
+<li><b>Global</b> — <code>~/.claude/settings.json</code>. Vale pra <b>todos</b> os seus projetos.</li>
+<li><b>Projeto</b> — <code>.claude/settings.json</code>. Vai pro Git; <b>todo o time</b> herda.</li>
+<li><b>Local</b> — <code>.claude/settings.local.json</code>. Fica no <code>.gitignore</code>; é <b>só seu</b>.</li>
+</ul>
+<p>Quando há conflito, o <b>mais específico ganha</b>: local sobrepõe projeto, que sobrepõe global. Regra prática: o que é do time vai no <code>.claude/settings.json</code>; o que é gosto seu vai no <code>.local.json</code>.</p>
+<div class="mobfig" data-mobfig="1"></div>
+<div class="quiz" data-answer="c">
+<p class="qk">Teste-se</p>
+<p class="q">Qual arquivo é pessoal e NÃO vai pro Git?</p>
+<button class="opt" data-k="a">~/.claude/settings.json</button>
+<button class="opt" data-k="b">.claude/settings.json</button>
+<button class="opt" data-fb="O .local.json fica no .gitignore, é só seu. Os outros dois vão pro time (projeto) ou pra todos (global)." data-k="c">.claude/settings.local.json</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s1">marcar como lido</button>
+</section>
+<section class="step" data-fig="2">
+<h2><span class="n">02</span> Anatomia de um hook</h2>
+<p>Todo hook tem a mesma forma de bonecas russas: o <b>evento</b> guarda uma lista; cada item tem um <b>matcher</b> e uma lista de <b>hooks</b>; cada hook é um <b>comando</b>.</p>
+<pre>{
   <span class="k">"hooks"</span>: {
     <span class="k">"PreToolUse"</span>: [
       {
@@ -440,53 +418,50 @@ exit 0</pre>
     ]
   }
 }</pre>
-      <p>Pode haver <b>vários hooks</b> no mesmo matcher — eles rodam <b>em ordem</b>. E vários matchers no mesmo evento. Comece com um; a estrutura aguenta crescer.</p>
-      <div class="mobfig" data-mobfig="2"></div>
-      <button class="readbtn" data-read="s2">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="3">
-      <h2><span class="n">03</span> O matcher: onde o hook pega</h2>
-      <p>Para <code>PreToolUse</code> e <code>PostToolUse</code>, o matcher casa com o <b>nome da ferramenta</b>. Três formas:</p>
-      <ul>
-        <li><b>Nome exato</b> — <code>"Bash"</code> pega só o terminal.</li>
-        <li><b>Alternância</b> — <code>"Edit|Write"</code> pega edição <i>ou</i> escrita de arquivo.</li>
-        <li><b>Tudo</b> — <code>"*"</code> (ou vazio) pega qualquer ferramenta.</li>
-      </ul>
-      <p>Eventos que não são de ferramenta (como <code>SessionStart</code> ou <code>Stop</code>) não usam matcher de ferramenta — eles simplesmente disparam no momento.</p>
-      <div class="mobfig" data-mobfig="3"></div>
-      <div class="quiz" data-answer="b">
-        <p class="qk">Teste-se</p>
-        <p class="q">Para um hook pegar tanto Edit quanto Write, o matcher é:</p>
-        <button class="opt" data-k="a">"Edit,Write"</button>
-        <button class="opt" data-k="b" data-fb="A barra vertical | é alternância: pega Edit OU Write. Vírgula ou 'e' não funcionam.">"Edit|Write"</button>
-        <button class="opt" data-k="c">"Edit e Write"</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s3">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="4">
-      <h2><span class="n">04</span> O que o hook recebe</h2>
-      <p>Na hora de rodar, o Claude entrega ao seu comando um <b>JSON pela entrada padrão</b> (stdin) com o contexto: qual evento, qual ferramenta, e a entrada dela.</p>
-      <pre><span class="c"># lê o comando que o Bash ia rodar</span>
+<p>Pode haver <b>vários hooks</b> no mesmo matcher — eles rodam <b>em ordem</b>. E vários matchers no mesmo evento. Comece com um; a estrutura aguenta crescer.</p>
+<div class="mobfig" data-mobfig="2"></div>
+<button class="readbtn" data-read="s2">marcar como lido</button>
+</section>
+<section class="step" data-fig="3">
+<h2><span class="n">03</span> O matcher: onde o hook pega</h2>
+<p>Para <code>PreToolUse</code> e <code>PostToolUse</code>, o matcher casa com o <b>nome da ferramenta</b>. Três formas:</p>
+<ul>
+<li><b>Nome exato</b> — <code>"Bash"</code> pega só o terminal.</li>
+<li><b>Alternância</b> — <code>"Edit|Write"</code> pega edição <i>ou</i> escrita de arquivo.</li>
+<li><b>Tudo</b> — <code>"*"</code> (ou vazio) pega qualquer ferramenta.</li>
+</ul>
+<p>Eventos que não são de ferramenta (como <code>SessionStart</code> ou <code>Stop</code>) não usam matcher de ferramenta — eles simplesmente disparam no momento.</p>
+<div class="mobfig" data-mobfig="3"></div>
+<div class="quiz" data-answer="b">
+<p class="qk">Teste-se</p>
+<p class="q">Para um hook pegar tanto Edit quanto Write, o matcher é:</p>
+<button class="opt" data-k="a">"Edit,Write"</button>
+<button class="opt" data-fb="A barra vertical | é alternância: pega Edit OU Write. Vírgula ou 'e' não funcionam." data-k="b">"Edit|Write"</button>
+<button class="opt" data-k="c">"Edit e Write"</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s3">marcar como lido</button>
+</section>
+<section class="step" data-fig="4">
+<h2><span class="n">04</span> O que o hook recebe</h2>
+<p>Na hora de rodar, o Claude entrega ao seu comando um <b>JSON pela entrada padrão</b> (stdin) com o contexto: qual evento, qual ferramenta, e a entrada dela.</p>
+<pre><span class="c"># lê o comando que o Bash ia rodar</span>
 cmd=$(jq -r '.tool_input.command')
 <span class="c"># lê o arquivo que foi editado</span>
 file=$(jq -r '.tool_input.file_path')</pre>
-      <p>Também há a variável <code>$CLAUDE_PROJECT_DIR</code> apontando pra raiz do projeto — útil pra achar seus scripts. Com o stdin + jq, seu hook <b>sabe exatamente</b> o que está prestes a acontecer.</p>
-      <div class="mobfig" data-mobfig="4"></div>
-      <details>
-        <summary>Indo mais fundo</summary>
-        <p>O JSON traz mais campos (<code>session_id</code>, <code>cwd</code>, <code>hook_event_name</code>…). Você raramente precisa de todos — <code>tool_name</code> e <code>tool_input</code> resolvem a maioria dos hooks. A Aula 4 desta trilha destrincha esse JSON campo a campo.</p>
-      </details>
-      <button class="readbtn" data-read="s4">marcar como lido</button>
-    </section>
-
-    <section class="practice" data-practice="p2">
-      <p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
-      <h3 class="ph">Veja o que o hook recebe</h3>
-      <p class="pgoal">Registre o JSON que o Claude entrega ao hook — e leia com seus olhos o <code>tool_input</code>. ~5 min, seguro (só observa).</p>
-      <div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
+<p>Também há a variável <code>$CLAUDE_PROJECT_DIR</code> apontando pra raiz do projeto — útil pra achar seus scripts. Com o stdin + jq, seu hook <b>sabe exatamente</b> o que está prestes a acontecer.</p>
+<div class="mobfig" data-mobfig="4"></div>
+<details>
+<summary>Indo mais fundo</summary>
+<p>O JSON traz mais campos (<code>session_id</code>, <code>cwd</code>, <code>hook_event_name</code>…). Você raramente precisa de todos — <code>tool_name</code> e <code>tool_input</code> resolvem a maioria dos hooks. A Aula 4 desta trilha destrincha esse JSON campo a campo.</p>
+</details>
+<button class="readbtn" data-read="s4">marcar como lido</button>
+</section>
+<section class="practice" data-practice="p2">
+<p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
+<h3 class="ph">Veja o que o hook recebe</h3>
+<p class="pgoal">Registre o JSON que o Claude entrega ao hook — e leia com seus olhos o <code>tool_input</code>. ~5 min, seguro (só observa).</p>
+<div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
   <span class="k">"hooks"</span>: {
     <span class="k">"PostToolUse"</span>: [
       {
@@ -498,66 +473,63 @@ file=$(jq -r '.tool_input.file_path')</pre>
     ]
   }
 }</pre></div>
-      <ol class="psteps">
-        <li><label><input type="checkbox" data-ptask="1"> Coloque o bloco no seu <code>.claude/settings.json</code> e salve.</label></li>
-        <li><label><input type="checkbox" data-ptask="2"> Peça ao Claude pra editar qualquer arquivo.</label></li>
-        <li><label><input type="checkbox" data-ptask="3"> Rode <code>cat .claude/edits.log</code> no terminal.</label></li>
-        <li><label><input type="checkbox" data-ptask="4"> Ache o <code>file_path</code> dentro do <code>tool_input</code> — é daí que o <code>jq</code> tira o valor.</label></li>
-      </ol>
-      <p class="pdone">✓ Você viu o payload real. O matcher <code>Edit|Write</code> e o stdin deixam de ser abstração: é este JSON que o hook lê.</p>
-    </section>
-  </div>
-
-  <aside class="rail"><div class="railsticky">
-    <div class="figstage">
-      <div class="fig on" data-fig="1" data-cap="<b>Fig.</b> global · projeto · local (o mais específico ganha)">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="30" y="34" width="160" height="34" rx="8" fill="#221f2e" stroke="#37324a"/><text x="44" y="55" font-family="Space Mono" font-size="10" fill="#948DA6">~/.claude · global</text>
-          <rect x="30" y="80" width="160" height="34" rx="8" fill="#221f2e" stroke="#37324a"/><text x="44" y="101" font-family="Space Mono" font-size="10" fill="#7CE0C6">.claude · projeto</text>
-          <rect class="breathe" x="30" y="126" width="160" height="34" rx="8" fill="none" stroke="#F2B45C"/><text x="44" y="147" font-family="Space Mono" font-size="10" fill="#F2B45C">.local · você</text>
-          <path d="M200 51 V143" stroke="#37324a" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M195 138 l5 8 5 -8z" fill="#37324a"/>
-        </svg>
-      </div>
-      <div class="fig" data-fig="2" data-cap="<b>Fig.</b> evento › matcher › hooks[] › comando">
-        <svg viewBox="0 0 220 210" fill="none" aria-hidden="true">
-          <rect x="30" y="20" width="120" height="24" rx="6" fill="#221f2e" stroke="#37324a"/><text x="42" y="36" font-family="Space Mono" font-size="10" fill="#7CE0C6">evento</text>
-          <path d="M42 44 V62 H58" stroke="#37324a"/>
-          <rect x="58" y="64" width="120" height="24" rx="6" fill="#221f2e" stroke="#37324a"/><text x="70" y="80" font-family="Space Mono" font-size="10" fill="#C7C2D0">matcher</text>
-          <path d="M70 88 V106 H86" stroke="#37324a"/>
-          <rect x="86" y="108" width="110" height="24" rx="6" fill="#221f2e" stroke="#37324a"/><text x="98" y="124" font-family="Space Mono" font-size="10" fill="#948DA6">hooks[ ]</text>
-          <path d="M98 132 V150 H114" stroke="#37324a"/>
-          <rect class="breathe" x="114" y="152" width="82" height="24" rx="6" fill="none" stroke="#7CE0C6"/><text x="155" y="168" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#7CE0C6">command</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="3" data-cap="<b>Fig.</b> matcher: exato · alternância · tudo">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="40" y="40" width="140" height="30" rx="8" fill="none" stroke="#7CE0C6"/><text x="110" y="60" text-anchor="middle" font-family="Space Mono" font-size="11" fill="#7CE0C6">"Bash"</text>
-          <rect class="breathe" x="40" y="84" width="140" height="30" rx="8" fill="none" stroke="#7CE0C6" style="animation-delay:.3s"/><text x="110" y="104" text-anchor="middle" font-family="Space Mono" font-size="11" fill="#7CE0C6">"Edit|Write"</text>
-          <rect class="breathe" x="40" y="128" width="140" height="30" rx="8" fill="none" stroke="#F2B45C" style="animation-delay:.6s"/><text x="110" y="148" text-anchor="middle" font-family="Space Mono" font-size="11" fill="#F2B45C">"*"  (tudo)</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="4" data-cap="<b>Fig.</b> stdin JSON → jq → você sabe o que vem">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="24" y="40" width="80" height="120" rx="10" fill="#15131d" stroke="#37324a"/>
-          <text x="34" y="62" font-family="Space Mono" font-size="8" fill="#948DA6">{ tool_name</text>
-          <text x="34" y="80" font-family="Space Mono" font-size="8" fill="#7CE0C6">  tool_input</text>
-          <text x="34" y="98" font-family="Space Mono" font-size="8" fill="#948DA6">  cwd … }</text>
-          <text x="64" y="150" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#6C6580">stdin</text>
-          <path class="breathe" d="M108 100 H140" stroke="#7CE0C6" stroke-width="2"/><path d="M140 94 l10 6 -10 6z" fill="#7CE0C6"/>
-          <rect x="152" y="82" width="46" height="36" rx="8" fill="#221f2e" stroke="#37324a"/><text x="175" y="105" text-anchor="middle" font-family="Space Mono" font-size="11" fill="#7CE0C6">jq</text>
-        </svg>
-      </div>
-    </div>
-    <p class="railcap"></p>
-    <div class="steps-ind"></div>
-    <p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
-  </div></aside>
+<ol class="psteps">
+<li><label><input data-ptask="1" type="checkbox"/> Coloque o bloco no seu <code>.claude/settings.json</code> e salve.</label></li>
+<li><label><input data-ptask="2" type="checkbox"/> Peça ao Claude pra editar qualquer arquivo.</label></li>
+<li><label><input data-ptask="3" type="checkbox"/> Rode <code>cat .claude/edits.log</code> no terminal.</label></li>
+<li><label><input data-ptask="4" type="checkbox"/> Ache o <code>file_path</code> dentro do <code>tool_input</code> — é daí que o <code>jq</code> tira o valor.</label></li>
+</ol>
+<p class="pdone">✓ Você viu o payload real. O matcher <code>Edit|Write</code> e o stdin deixam de ser abstração: é este JSON que o hook lê.</p>
+</section>
 </div>
-
+<aside class="rail"><div class="railsticky">
+<div class="figstage">
+<div class="fig on" data-cap="&lt;b&gt;Fig.&lt;/b&gt; global · projeto · local (o mais específico ganha)" data-fig="1">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="#221f2e" height="34" rx="8" stroke="#37324a" width="160" x="30" y="34"></rect><text fill="#948DA6" font-family="Space Mono" font-size="10" x="44" y="55">~/.claude · global</text>
+<rect fill="#221f2e" height="34" rx="8" stroke="#37324a" width="160" x="30" y="80"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" x="44" y="101">.claude · projeto</text>
+<rect class="breathe" fill="none" height="34" rx="8" stroke="#F2B45C" width="160" x="30" y="126"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="10" x="44" y="147">.local · você</text>
+<path d="M200 51 V143" stroke="#37324a" stroke-dasharray="3 4" stroke-width="1.5"></path><path d="M195 138 l5 8 5 -8z" fill="#37324a"></path>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; evento › matcher › hooks[] › comando" data-fig="2">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 210">
+<rect fill="#221f2e" height="24" rx="6" stroke="#37324a" width="120" x="30" y="20"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" x="42" y="36">evento</text>
+<path d="M42 44 V62 H58" stroke="#37324a"></path>
+<rect fill="#221f2e" height="24" rx="6" stroke="#37324a" width="120" x="58" y="64"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="10" x="70" y="80">matcher</text>
+<path d="M70 88 V106 H86" stroke="#37324a"></path>
+<rect fill="#221f2e" height="24" rx="6" stroke="#37324a" width="110" x="86" y="108"></rect><text fill="#948DA6" font-family="Space Mono" font-size="10" x="98" y="124">hooks[ ]</text>
+<path d="M98 132 V150 H114" stroke="#37324a"></path>
+<rect class="breathe" fill="none" height="24" rx="6" stroke="#7CE0C6" width="82" x="114" y="152"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" text-anchor="middle" x="155" y="168">command</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; matcher: exato · alternância · tudo" data-fig="3">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#7CE0C6" width="140" x="40" y="40"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="11" text-anchor="middle" x="110" y="60">"Bash"</text>
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#7CE0C6" style="animation-delay:.3s" width="140" x="40" y="84"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="11" text-anchor="middle" x="110" y="104">"Edit|Write"</text>
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#F2B45C" style="animation-delay:.6s" width="140" x="40" y="128"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="11" text-anchor="middle" x="110" y="148">"*"  (tudo)</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; stdin JSON → jq → você sabe o que vem" data-fig="4">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="#15131d" height="120" rx="10" stroke="#37324a" width="80" x="24" y="40"></rect>
+<text fill="#948DA6" font-family="Space Mono" font-size="8" x="34" y="62">{ tool_name</text>
+<text fill="#7CE0C6" font-family="Space Mono" font-size="8" x="34" y="80">  tool_input</text>
+<text fill="#948DA6" font-family="Space Mono" font-size="8" x="34" y="98">  cwd … }</text>
+<text fill="#6C6580" font-family="Space Mono" font-size="8" text-anchor="middle" x="64" y="150">stdin</text>
+<path class="breathe" d="M108 100 H140" stroke="#7CE0C6" stroke-width="2"></path><path d="M140 94 l10 6 -10 6z" fill="#7CE0C6"></path>
+<rect fill="#221f2e" height="36" rx="8" stroke="#37324a" width="46" x="152" y="82"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="11" text-anchor="middle" x="175" y="105">jq</text>
+</svg>
+</div>
+</div>
+<p class="railcap"></p>
+<div class="steps-ind"></div>
+<p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
+</div></aside>
+</div>
 <nav class="lnav"><a href="#aula-1">← Aula 1</a><a href="#aula-3">Aula 3 · Os eventos, um por um →</a></nav>
 <footer>Aula 2 de 5 · Trilha 01 · Fundamentos · INEMA.CLUB PRO</footer>
-
-<script type="application/json" id="cards-2">
+<script id="cards-2" type="application/json">
 [
   {"front":"Quais são os três lugares onde um hook pode viver?","back":"Global (~/.claude/settings.json), projeto (.claude/settings.json) e local (.claude/settings.local.json)."},
   {"front":"Em conflito de settings, qual vence?","back":"O mais específico: local > projeto > global."},
@@ -567,123 +539,116 @@ file=$(jq -r '.tool_input.file_path')</pre>
 ]
 </script>
 </section>
-
 <!-- ===================== VIEW: AULA 3 ===================== -->
-<section class="view" id="v-aula-3" data-aula="3">
+<section class="view" data-aula="3" id="v-aula-3">
 <header class="hero"><div class="hero-inner">
-  <div>
-    <p class="kicker">Trilha 01 · Aula 3 · Iniciante</p>
-    <h1>Os eventos,<br>um <em>por um</em></h1>
-    <p class="lead">Do começo da sessão ao fim de uma tarefa: os momentos em que um hook pode ganchar — e quais deles, de verdade, conseguem barrar alguma coisa.</p>
-    <p class="cue"><span class="arw">↓</span> role para estudar</p>
-  </div>
-  <div class="herofig">
-    <svg viewBox="0 0 300 240" fill="none" aria-hidden="true">
-      <line x1="20" y1="120" x2="280" y2="120" stroke="#37324a" stroke-width="1.5"/>
-      <circle cx="30" cy="120" r="5" fill="#948DA6"/><text x="30" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#948DA6">start</text>
-      <circle class="breathe" cx="95" cy="120" r="5" fill="#7CE0C6"/><text x="95" y="104" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#7CE0C6">prompt</text>
-      <circle class="breathe" cx="160" cy="120" r="5" fill="#7CE0C6" style="animation-delay:.3s"/><text x="160" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#7CE0C6">pre·tool·post</text>
-      <circle class="breathe" cx="230" cy="120" r="5" fill="#F2B45C" style="animation-delay:.6s"/><text x="230" y="104" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#F2B45C">stop</text>
-      <circle cx="270" cy="120" r="5" fill="#948DA6"/><text x="270" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#948DA6">end</text>
-      <text x="150" y="200" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="16" fill="#C7C2D0">janelas pra ganchar, uma a uma</text>
-    </svg>
-  </div>
+<div>
+<p class="kicker">Trilha 01 · Aula 3 · Iniciante</p>
+<h1>Os eventos,<br/>um <em>por um</em></h1>
+<p class="lead">Do começo da sessão ao fim de uma tarefa: os momentos em que um hook pode ganchar — e quais deles, de verdade, conseguem barrar alguma coisa.</p>
+<p class="cue"><span class="arw">↓</span> role para estudar</p>
+</div>
+<div class="herofig">
+<svg aria-hidden="true" fill="none" viewbox="0 0 300 240">
+<line stroke="#37324a" stroke-width="1.5" x1="20" x2="280" y1="120" y2="120"></line>
+<circle cx="30" cy="120" fill="#948DA6" r="5"></circle><text fill="#948DA6" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="30" y="142">start</text>
+<circle class="breathe" cx="95" cy="120" fill="#7CE0C6" r="5"></circle><text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="95" y="104">prompt</text>
+<circle class="breathe" cx="160" cy="120" fill="#7CE0C6" r="5" style="animation-delay:.3s"></circle><text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="160" y="142">pre·tool·post</text>
+<circle class="breathe" cx="230" cy="120" fill="#F2B45C" r="5" style="animation-delay:.6s"></circle><text fill="#F2B45C" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="230" y="104">stop</text>
+<circle cx="270" cy="120" fill="#948DA6" r="5"></circle><text fill="#948DA6" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="270" y="142">end</text>
+<text fill="#C7C2D0" font-family="Newsreader, serif" font-size="16" font-style="italic" text-anchor="middle" x="150" y="200">janelas pra ganchar, uma a uma</text>
+</svg>
+</div>
 </div></header>
-
 <div class="layout">
-  <div class="col">
-    <section class="step" data-fig="1">
-      <h2><span class="n">01</span> O ciclo de uma tarefa (linha do tempo)</h2>
-      <p>Uma sessão do Claude Code tem um ciclo de vida, e cada volta dele abre uma janela pra um hook. Em ordem: a sessão <b>começa</b>, você <b>envia uma mensagem</b>, o Claude eventualmente <b>usa ferramentas</b> (uma de cada vez, antes e depois de cada uma), ele <b>termina</b> de responder, e — mais cedo ou mais tarde — a sessão <b>acaba</b>.</p>
-      <p>Pensar nos hooks como pontos numa <b>linha do tempo</b> ajuda mais do que decorar nomes soltos: cada evento é só "isto aconteceu agora" — e o resto da aula é ver, um por um, o que cada ponto permite fazer.</p>
-      <div class="mobfig" data-mobfig="1"></div>
-      <button class="readbtn" data-read="s1">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="2">
-      <h2><span class="n">02</span> Antes e depois da ferramenta</h2>
-      <p>Toda vez que o Claude usa uma ferramenta — Bash, Edit, Write, o que for — dois eventos a cercam:</p>
-      <ul>
-        <li><b class="gterm" tabindex="0" data-def="Dispara antes de QUALQUER ferramenta executar. Pode bloquear saindo com exit 2. Só recebe tool_name e tool_input — a ferramenta ainda não rodou.">PreToolUse</b> — dispara <b>antes</b> de qualquer ferramenta rodar. Pode bloquear (exit 2); só recebe <code>tool_name</code> e <code>tool_input</code>, porque a ferramenta ainda não rodou.</li>
-        <li><b class="gterm" tabindex="0" data-def="Dispara depois que a ferramenta completa com sucesso. Um exit 2 aqui não bloqueia mais nada — a ferramenta já rodou. Pode ajustar a saída (ex.: formatar).">PostToolUse</b> — dispara <b>depois</b> que a ferramenta terminou com sucesso. Já recebe também o <code>tool_response</code> (o resultado). Um exit 2 aqui <b>não bloqueia</b> — a ferramenta já rodou.</li>
-      </ul>
-      <p>É a mesma ferramenta, mas dois momentos com poderes diferentes: o Pre decide <i>se</i> roda; o Post reage a <i>o que</i> rodou.</p>
-      <div class="mobfig" data-mobfig="2"></div>
-      <div class="quiz" data-answer="a">
-        <p class="qk">Teste-se</p>
-        <p class="q">Por que só o PreToolUse consegue impedir uma ferramenta de rodar?</p>
-        <button class="opt" data-k="a" data-fb="Exatamente: o Post já roda depois que a ferramenta terminou. Nesse ponto não tem mais como impedir — só reagir ao resultado.">porque ele dispara antes; o PostToolUse só roda depois que a ferramenta já terminou</button>
-        <button class="opt" data-k="b">porque o Post não existe de verdade</button>
-        <button class="opt" data-k="c">os dois conseguem igual, só muda o nome</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s2">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="3">
-      <h2><span class="n">03</span> Você fala, o Claude para</h2>
-      <p>Nem todo evento é sobre ferramenta. Alguns marcam o vaivém da conversa:</p>
-      <ul>
-        <li><b class="gterm" tabindex="0" data-def="Dispara quando você envia uma mensagem, antes de o Claude processá-la. Bom pra injetar contexto extra ou registrar o que foi pedido.">UserPromptSubmit</b> — dispara quando <i>você</i> envia uma mensagem.</li>
-        <li><b class="gterm" tabindex="0" data-def="Dispara quando o Claude termina um turno. É um dos dois únicos eventos que bloqueiam de verdade (exit 2) — útil pra obrigar uma checagem antes de encerrar.">Stop</b> — dispara quando o Claude <b>termina um turno</b>. Também pode bloquear com exit 2 — não pra travar uma ferramenta, mas pra obrigar o Claude a continuar (ex.: "ainda falta atualizar o PLAN.md").</li>
-        <li><b class="gterm" tabindex="0" data-def="Versão do Stop para quando é um subagente (não a conversa principal) que termina seu turno. Não bloqueia.">SubagentStop</b> — o mesmo que Stop, mas para quando é um <b>subagente</b> que termina. Não bloqueia.</li>
-      </ul>
-      <p>Repare a assimetria: <code>Stop</code> é uma das duas portas que realmente travam (a outra é o <code>PreToolUse</code>); <code>UserPromptSubmit</code> e <code>SubagentStop</code> não bloqueiam — eles observam ou injetam contexto.</p>
-      <div class="mobfig" data-mobfig="3"></div>
-      <div class="quiz" data-answer="b">
-        <p class="qk">Teste-se</p>
-        <p class="q">Qual evento dispara quando VOCÊ envia uma mensagem, antes de o Claude processá-la?</p>
-        <button class="opt" data-k="a">Stop</button>
-        <button class="opt" data-k="b" data-fb="UserPromptSubmit é o gancho no envio da sua mensagem. Stop é quando o Claude termina de responder — o oposto.">UserPromptSubmit</button>
-        <button class="opt" data-k="c">SubagentStop</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s3">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="4">
-      <h2><span class="n">04</span> Sessão e manutenção</h2>
-      <p>Os últimos quatro cuidam do entorno da sessão, não de uma ferramenta ou mensagem específica:</p>
-      <ul>
-        <li><b class="gterm" tabindex="0" data-def="Dispara quando a sessão começa. Sem matcher. O que ele imprime pode virar contexto injetado pro Claude — ótimo pra estado do projeto.">SessionStart</b> — quando a sessão <b>começa</b>. Sem matcher; ótimo pra injetar contexto (branch, commits, regras).</li>
-        <li><b class="gterm" tabindex="0" data-def="Dispara quando a sessão termina normalmente. Sem matcher, não bloqueia, não modifica nada — serve pra limpeza, métricas, arquivamento.">SessionEnd</b> — quando a sessão <b>termina</b> normalmente. Não bloqueia, não modifica nada — serve pra limpeza, métricas, arquivar algo.</li>
-        <li><b class="gterm" tabindex="0" data-def="Dispara antes de o histórico da conversa ser compactado (resumido). É o evento menos documentado oficialmente — trate com cautela, sem depender de detalhes finos do seu comportamento.">PreCompact</b> — antes de o histórico da conversa ser <b>compactado</b> (resumido pra caber no contexto). É o evento menos documentado — dá pra usar pra guardar algo antes da compactação, mas sem contar com detalhes finos.</li>
-        <li><b class="gterm" tabindex="0" data-def="Dispara quando o Claude precisa da sua atenção: ficou 60s+ parado, pede permissão, ou um MCP pede uma escolha. Tem matcher (permission_prompt, idle_prompt, auth_success, elicitation_dialog) e pode customizar a mensagem mostrada.">Notification</b> — quando o Claude <b>precisa de você</b> (ficou parado, pede permissão, um MCP pergunta algo). Único desse grupo com <b>matcher</b> (<code>permission_prompt</code>, <code>idle_prompt</code>, <code>auth_success</code>, <code>elicitation_dialog</code>) — e pode até customizar a mensagem mostrada.</li>
-      </ul>
-      <div class="mobfig" data-mobfig="4"></div>
-      <details>
-        <summary>Indo mais fundo</summary>
-        <p><code>SubagentStop</code> e <code>PreCompact</code> são os dois eventos com documentação oficial mais incompleta — funcionam, mas espere menos previsibilidade fina do que em <code>PreToolUse</code> ou <code>Stop</code>. Teste sempre antes de confiar algo crítico a eles.</p>
-      </details>
-      <button class="readbtn" data-read="s4">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="5">
-      <h2><span class="n">05</span> Quem pode barrar</h2>
-      <p>Com oito nomes na cabeça, fica fácil achar que qualquer um deles trava alguma coisa saindo com <code>exit 2</code>. Não é assim:</p>
-      <ul>
-        <li><b>PreToolUse</b> — exit 2 <b>barra a ferramenta</b> antes dela rodar.</li>
-        <li><b>Stop</b> — exit 2 <b>barra o fim do turno</b> (obriga o Claude a continuar).</li>
-        <li><b>Todos os outros</b> — PostToolUse, Notification, SessionStart, SessionEnd, SubagentStop, PreCompact, UserPromptSubmit — um exit diferente de 0 é só <b>erro não-bloqueante</b>: a ação segue normalmente (fail-open). No PostToolUse em especial, nem faria sentido bloquear: a ferramenta <b>já rodou</b>.</li>
-      </ul>
-      <p>Guarde essa regra: <b>só Pre e Stop travam de verdade</b>. Isso evita a armadilha de escrever uma trava num evento que nunca vai impedir nada.</p>
-      <div class="mobfig" data-mobfig="5"></div>
-      <div class="quiz" data-answer="c">
-        <p class="qk">Teste-se</p>
-        <p class="q">Um hook <code>PostToolUse</code> sai com <code>exit 2</code>. O que acontece?</p>
-        <button class="opt" data-k="a">a ferramenta é desfeita</button>
-        <button class="opt" data-k="b">a sessão inteira é encerrada</button>
-        <button class="opt" data-k="c" data-fb="Só PreToolUse e Stop bloqueiam com exit 2. No PostToolUse a ferramenta já rodou — exit 2 vira só um erro não-bloqueante.">nada é bloqueado — a ferramenta já rodou; é tratado como erro não-bloqueante</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s5">marcar como lido</button>
-    </section>
-
-    <section class="practice" data-practice="p3">
-      <p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
-      <h3 class="ph">Um SessionStart que avisa data e branch</h3>
-      <p class="pgoal">Faça a sessão imprimir onde e quando ela começou — a primeira coisa que roda, antes de qualquer ferramenta. ~5 min, seguro (só observa).</p>
-      <div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
+<div class="col">
+<section class="step" data-fig="1">
+<h2><span class="n">01</span> O ciclo de uma tarefa (linha do tempo)</h2>
+<p>Uma sessão do Claude Code tem um ciclo de vida, e cada volta dele abre uma janela pra um hook. Em ordem: a sessão <b>começa</b>, você <b>envia uma mensagem</b>, o Claude eventualmente <b>usa ferramentas</b> (uma de cada vez, antes e depois de cada uma), ele <b>termina</b> de responder, e — mais cedo ou mais tarde — a sessão <b>acaba</b>.</p>
+<p>Pensar nos hooks como pontos numa <b>linha do tempo</b> ajuda mais do que decorar nomes soltos: cada evento é só "isto aconteceu agora" — e o resto da aula é ver, um por um, o que cada ponto permite fazer.</p>
+<div class="mobfig" data-mobfig="1"></div>
+<button class="readbtn" data-read="s1">marcar como lido</button>
+</section>
+<section class="step" data-fig="2">
+<h2><span class="n">02</span> Antes e depois da ferramenta</h2>
+<p>Toda vez que o Claude usa uma ferramenta — Bash, Edit, Write, o que for — dois eventos a cercam:</p>
+<ul>
+<li><b class="gterm" data-def="Dispara antes de QUALQUER ferramenta executar. Pode bloquear saindo com exit 2. Só recebe tool_name e tool_input — a ferramenta ainda não rodou." tabindex="0">PreToolUse</b> — dispara <b>antes</b> de qualquer ferramenta rodar. Pode bloquear (exit 2); só recebe <code>tool_name</code> e <code>tool_input</code>, porque a ferramenta ainda não rodou.</li>
+<li><b class="gterm" data-def="Dispara depois que a ferramenta completa com sucesso. Um exit 2 aqui não bloqueia mais nada — a ferramenta já rodou. Pode ajustar a saída (ex.: formatar)." tabindex="0">PostToolUse</b> — dispara <b>depois</b> que a ferramenta terminou com sucesso. Já recebe também o <code>tool_response</code> (o resultado). Um exit 2 aqui <b>não bloqueia</b> — a ferramenta já rodou.</li>
+</ul>
+<p>É a mesma ferramenta, mas dois momentos com poderes diferentes: o Pre decide <i>se</i> roda; o Post reage a <i>o que</i> rodou.</p>
+<div class="mobfig" data-mobfig="2"></div>
+<div class="quiz" data-answer="a">
+<p class="qk">Teste-se</p>
+<p class="q">Por que só o PreToolUse consegue impedir uma ferramenta de rodar?</p>
+<button class="opt" data-fb="Exatamente: o Post já roda depois que a ferramenta terminou. Nesse ponto não tem mais como impedir — só reagir ao resultado." data-k="a">porque ele dispara antes; o PostToolUse só roda depois que a ferramenta já terminou</button>
+<button class="opt" data-k="b">porque o Post não existe de verdade</button>
+<button class="opt" data-k="c">os dois conseguem igual, só muda o nome</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s2">marcar como lido</button>
+</section>
+<section class="step" data-fig="3">
+<h2><span class="n">03</span> Você fala, o Claude para</h2>
+<p>Nem todo evento é sobre ferramenta. Alguns marcam o vaivém da conversa:</p>
+<ul>
+<li><b class="gterm" data-def="Dispara quando você envia uma mensagem, antes de o Claude processá-la. Bom pra injetar contexto extra ou registrar o que foi pedido." tabindex="0">UserPromptSubmit</b> — dispara quando <i>você</i> envia uma mensagem.</li>
+<li><b class="gterm" data-def="Dispara quando o Claude termina um turno. É um dos dois únicos eventos que bloqueiam de verdade (exit 2) — útil pra obrigar uma checagem antes de encerrar." tabindex="0">Stop</b> — dispara quando o Claude <b>termina um turno</b>. Também pode bloquear com exit 2 — não pra travar uma ferramenta, mas pra obrigar o Claude a continuar (ex.: "ainda falta atualizar o PLAN.md").</li>
+<li><b class="gterm" data-def="Versão do Stop para quando é um subagente (não a conversa principal) que termina seu turno. Não bloqueia." tabindex="0">SubagentStop</b> — o mesmo que Stop, mas para quando é um <b>subagente</b> que termina. Não bloqueia.</li>
+</ul>
+<p>Repare a assimetria: <code>Stop</code> é uma das duas portas que realmente travam (a outra é o <code>PreToolUse</code>); <code>UserPromptSubmit</code> e <code>SubagentStop</code> não bloqueiam — eles observam ou injetam contexto.</p>
+<div class="mobfig" data-mobfig="3"></div>
+<div class="quiz" data-answer="b">
+<p class="qk">Teste-se</p>
+<p class="q">Qual evento dispara quando VOCÊ envia uma mensagem, antes de o Claude processá-la?</p>
+<button class="opt" data-k="a">Stop</button>
+<button class="opt" data-fb="UserPromptSubmit é o gancho no envio da sua mensagem. Stop é quando o Claude termina de responder — o oposto." data-k="b">UserPromptSubmit</button>
+<button class="opt" data-k="c">SubagentStop</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s3">marcar como lido</button>
+</section>
+<section class="step" data-fig="4">
+<h2><span class="n">04</span> Sessão e manutenção</h2>
+<p>Os últimos quatro cuidam do entorno da sessão, não de uma ferramenta ou mensagem específica:</p>
+<ul>
+<li><b class="gterm" data-def="Dispara quando a sessão começa. Sem matcher. O que ele imprime pode virar contexto injetado pro Claude — ótimo pra estado do projeto." tabindex="0">SessionStart</b> — quando a sessão <b>começa</b>. Sem matcher; ótimo pra injetar contexto (branch, commits, regras).</li>
+<li><b class="gterm" data-def="Dispara quando a sessão termina normalmente. Sem matcher, não bloqueia, não modifica nada — serve pra limpeza, métricas, arquivamento." tabindex="0">SessionEnd</b> — quando a sessão <b>termina</b> normalmente. Não bloqueia, não modifica nada — serve pra limpeza, métricas, arquivar algo.</li>
+<li><b class="gterm" data-def="Dispara antes de o histórico da conversa ser compactado (resumido). É o evento menos documentado oficialmente — trate com cautela, sem depender de detalhes finos do seu comportamento." tabindex="0">PreCompact</b> — antes de o histórico da conversa ser <b>compactado</b> (resumido pra caber no contexto). É o evento menos documentado — dá pra usar pra guardar algo antes da compactação, mas sem contar com detalhes finos.</li>
+<li><b class="gterm" data-def="Dispara quando o Claude precisa da sua atenção: ficou 60s+ parado, pede permissão, ou um MCP pede uma escolha. Tem matcher (permission_prompt, idle_prompt, auth_success, elicitation_dialog) e pode customizar a mensagem mostrada." tabindex="0">Notification</b> — quando o Claude <b>precisa de você</b> (ficou parado, pede permissão, um MCP pergunta algo). Único desse grupo com <b>matcher</b> (<code>permission_prompt</code>, <code>idle_prompt</code>, <code>auth_success</code>, <code>elicitation_dialog</code>) — e pode até customizar a mensagem mostrada.</li>
+</ul>
+<div class="mobfig" data-mobfig="4"></div>
+<details>
+<summary>Indo mais fundo</summary>
+<p><code>SubagentStop</code> e <code>PreCompact</code> são os dois eventos com documentação oficial mais incompleta — funcionam, mas espere menos previsibilidade fina do que em <code>PreToolUse</code> ou <code>Stop</code>. Teste sempre antes de confiar algo crítico a eles.</p>
+</details>
+<button class="readbtn" data-read="s4">marcar como lido</button>
+</section>
+<section class="step" data-fig="5">
+<h2><span class="n">05</span> Quem pode barrar</h2>
+<p>Com oito nomes na cabeça, fica fácil achar que qualquer um deles trava alguma coisa saindo com <code>exit 2</code>. Não é assim:</p>
+<ul>
+<li><b>PreToolUse</b> — exit 2 <b>barra a ferramenta</b> antes dela rodar.</li>
+<li><b>Stop</b> — exit 2 <b>barra o fim do turno</b> (obriga o Claude a continuar).</li>
+<li><b>Todos os outros</b> — PostToolUse, Notification, SessionStart, SessionEnd, SubagentStop, PreCompact, UserPromptSubmit — um exit diferente de 0 é só <b>erro não-bloqueante</b>: a ação segue normalmente (fail-open). No PostToolUse em especial, nem faria sentido bloquear: a ferramenta <b>já rodou</b>.</li>
+</ul>
+<p>Guarde essa regra: <b>só Pre e Stop travam de verdade</b>. Isso evita a armadilha de escrever uma trava num evento que nunca vai impedir nada.</p>
+<div class="mobfig" data-mobfig="5"></div>
+<div class="quiz" data-answer="c">
+<p class="qk">Teste-se</p>
+<p class="q">Um hook <code>PostToolUse</code> sai com <code>exit 2</code>. O que acontece?</p>
+<button class="opt" data-k="a">a ferramenta é desfeita</button>
+<button class="opt" data-k="b">a sessão inteira é encerrada</button>
+<button class="opt" data-fb="Só PreToolUse e Stop bloqueiam com exit 2. No PostToolUse a ferramenta já rodou — exit 2 vira só um erro não-bloqueante." data-k="c">nada é bloqueado — a ferramenta já rodou; é tratado como erro não-bloqueante</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s5">marcar como lido</button>
+</section>
+<section class="practice" data-practice="p3">
+<p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
+<h3 class="ph">Um SessionStart que avisa data e branch</h3>
+<p class="pgoal">Faça a sessão imprimir onde e quando ela começou — a primeira coisa que roda, antes de qualquer ferramenta. ~5 min, seguro (só observa).</p>
+<div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
   <span class="k">"hooks"</span>: {
     <span class="k">"SessionStart"</span>: [
       {
@@ -694,71 +659,68 @@ file=$(jq -r '.tool_input.file_path')</pre>
     ]
   }
 }</pre></div>
-      <ol class="psteps">
-        <li><label><input type="checkbox" data-ptask="1"> Cole o bloco no <code>.claude/settings.json</code> e salve.</label></li>
-        <li><label><input type="checkbox" data-ptask="2"> Abra uma sessão nova do Claude Code neste projeto (ou rode <code>claude</code> de novo).</label></li>
-        <li><label><input type="checkbox" data-ptask="3"> Rode <code>cat .claude/session.log</code> — apareceu a data e o branch?</label></li>
-        <li><label><input type="checkbox" data-ptask="4"> Troque de branch e abra outra sessão — o log cresce com o branch novo.</label></li>
-      </ol>
-      <p class="pdone">✓ SessionStart é a primeira janela do ciclo — sem matcher, sem depender de ferramenta nenhuma. É o lugar certo pra qualquer contexto que o Claude devia saber desde o primeiro segundo.</p>
-    </section>
-  </div>
-
-  <aside class="rail"><div class="railsticky">
-    <div class="figstage">
-      <div class="fig on" data-fig="1" data-cap="<b>Fig.</b> start → prompt → pre·tool·post → stop → end">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <line x1="18" y1="100" x2="202" y2="100" stroke="#37324a" stroke-width="1.5"/>
-          <circle cx="26" cy="100" r="4" fill="#948DA6"/><text x="26" y="122" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#948DA6">start</text>
-          <circle class="breathe" cx="72" cy="100" r="4" fill="#7CE0C6"/><text x="72" y="84" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#7CE0C6">prompt</text>
-          <circle class="breathe" cx="120" cy="100" r="4" fill="#7CE0C6" style="animation-delay:.3s"/><text x="120" y="122" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#7CE0C6">pre·tool·post</text>
-          <circle class="breathe" cx="168" cy="100" r="4" fill="#F2B45C" style="animation-delay:.6s"/><text x="168" y="84" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#F2B45C">stop</text>
-          <circle cx="196" cy="100" r="4" fill="#948DA6"/><text x="196" y="122" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#948DA6">end</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="2" data-cap="<b>Fig.</b> Pre decide se roda · Post reage ao que rodou">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <circle class="breathe" cx="50" cy="100" r="20" fill="none" stroke="#7CE0C6"/><text x="50" y="104" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">Pre</text>
-          <rect x="86" y="82" width="48" height="36" rx="8" fill="#221f2e" stroke="#37324a"/><text x="110" y="105" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#C7C2D0">tool</text>
-          <circle class="breathe" cx="170" cy="100" r="20" fill="none" stroke="#7CE0C6" style="animation-delay:.4s"/><text x="170" y="104" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#7CE0C6">Post</text>
-          <path d="M70 100 H86 M134 100 H150" stroke="#37324a" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="fig" data-fig="3" data-cap="<b>Fig.</b> UserPromptSubmit fala · Stop/SubagentStop param">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="30" y="40" width="160" height="30" rx="8" fill="none" stroke="#7CE0C6"/><text x="110" y="60" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#7CE0C6">UserPromptSubmit</text>
-          <rect class="breathe" x="30" y="84" width="160" height="30" rx="8" fill="none" stroke="#F2B45C" style="animation-delay:.3s"/><text x="110" y="104" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#F2B45C">Stop</text>
-          <rect class="breathe" x="30" y="128" width="160" height="30" rx="8" fill="none" stroke="#948DA6" style="animation-delay:.6s"/><text x="110" y="148" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#948DA6">SubagentStop</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="4" data-cap="<b>Fig.</b> SessionStart · SessionEnd · PreCompact · Notification">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="20" y="24" width="86" height="30" rx="7" fill="none" stroke="#7CE0C6"/><text x="63" y="44" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#7CE0C6">SessionStart</text>
-          <rect class="breathe" x="114" y="24" width="86" height="30" rx="7" fill="none" stroke="#948DA6" style="animation-delay:.2s"/><text x="157" y="44" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#948DA6">SessionEnd</text>
-          <rect class="breathe" x="20" y="66" width="86" height="30" rx="7" fill="none" stroke="#C7C2D0" style="animation-delay:.4s"/><text x="63" y="86" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#C7C2D0">PreCompact</text>
-          <rect class="breathe" x="114" y="66" width="86" height="30" rx="7" fill="none" stroke="#F2B45C" style="animation-delay:.6s"/><text x="157" y="86" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#F2B45C">Notification</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="5" data-cap="<b>Fig.</b> só Pre e Stop travam de verdade">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="30" y="30" width="70" height="30" rx="7" fill="none" stroke="#F2B45C"/><text x="65" y="50" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">Pre</text>
-          <rect class="breathe" x="120" y="30" width="70" height="30" rx="7" fill="none" stroke="#F2B45C" style="animation-delay:.3s"/><text x="155" y="50" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">Stop</text>
-          <text x="110" y="84" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">travam (exit 2)</text>
-          <line x1="20" y1="120" x2="200" y2="120" stroke="#37324a" stroke-width="1"/>
-          <text x="110" y="150" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#6C6580">os outros seis: nunca travam</text>
-        </svg>
-      </div>
-    </div>
-    <p class="railcap"></p>
-    <div class="steps-ind"></div>
-    <p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
-  </div></aside>
+<ol class="psteps">
+<li><label><input data-ptask="1" type="checkbox"/> Cole o bloco no <code>.claude/settings.json</code> e salve.</label></li>
+<li><label><input data-ptask="2" type="checkbox"/> Abra uma sessão nova do Claude Code neste projeto (ou rode <code>claude</code> de novo).</label></li>
+<li><label><input data-ptask="3" type="checkbox"/> Rode <code>cat .claude/session.log</code> — apareceu a data e o branch?</label></li>
+<li><label><input data-ptask="4" type="checkbox"/> Troque de branch e abra outra sessão — o log cresce com o branch novo.</label></li>
+</ol>
+<p class="pdone">✓ SessionStart é a primeira janela do ciclo — sem matcher, sem depender de ferramenta nenhuma. É o lugar certo pra qualquer contexto que o Claude devia saber desde o primeiro segundo.</p>
+</section>
 </div>
-
+<aside class="rail"><div class="railsticky">
+<div class="figstage">
+<div class="fig on" data-cap="&lt;b&gt;Fig.&lt;/b&gt; start → prompt → pre·tool·post → stop → end" data-fig="1">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<line stroke="#37324a" stroke-width="1.5" x1="18" x2="202" y1="100" y2="100"></line>
+<circle cx="26" cy="100" fill="#948DA6" r="4"></circle><text fill="#948DA6" font-family="Space Mono" font-size="8" text-anchor="middle" x="26" y="122">start</text>
+<circle class="breathe" cx="72" cy="100" fill="#7CE0C6" r="4"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="8" text-anchor="middle" x="72" y="84">prompt</text>
+<circle class="breathe" cx="120" cy="100" fill="#7CE0C6" r="4" style="animation-delay:.3s"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="7" text-anchor="middle" x="120" y="122">pre·tool·post</text>
+<circle class="breathe" cx="168" cy="100" fill="#F2B45C" r="4" style="animation-delay:.6s"></circle><text fill="#F2B45C" font-family="Space Mono" font-size="8" text-anchor="middle" x="168" y="84">stop</text>
+<circle cx="196" cy="100" fill="#948DA6" r="4"></circle><text fill="#948DA6" font-family="Space Mono" font-size="8" text-anchor="middle" x="196" y="122">end</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; Pre decide se roda · Post reage ao que rodou" data-fig="2">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<circle class="breathe" cx="50" cy="100" fill="none" r="20" stroke="#7CE0C6"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="50" y="104">Pre</text>
+<rect fill="#221f2e" height="36" rx="8" stroke="#37324a" width="48" x="86" y="82"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="105">tool</text>
+<circle class="breathe" cx="170" cy="100" fill="none" r="20" stroke="#7CE0C6" style="animation-delay:.4s"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="8" text-anchor="middle" x="170" y="104">Post</text>
+<path d="M70 100 H86 M134 100 H150" stroke="#37324a" stroke-width="2"></path>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; UserPromptSubmit fala · Stop/SubagentStop param" data-fig="3">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#7CE0C6" width="160" x="30" y="40"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" text-anchor="middle" x="110" y="60">UserPromptSubmit</text>
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#F2B45C" style="animation-delay:.3s" width="160" x="30" y="84"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="10" text-anchor="middle" x="110" y="104">Stop</text>
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#948DA6" style="animation-delay:.6s" width="160" x="30" y="128"></rect><text fill="#948DA6" font-family="Space Mono" font-size="10" text-anchor="middle" x="110" y="148">SubagentStop</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; SessionStart · SessionEnd · PreCompact · Notification" data-fig="4">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="30" rx="7" stroke="#7CE0C6" width="86" x="20" y="24"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="8" text-anchor="middle" x="63" y="44">SessionStart</text>
+<rect class="breathe" fill="none" height="30" rx="7" stroke="#948DA6" style="animation-delay:.2s" width="86" x="114" y="24"></rect><text fill="#948DA6" font-family="Space Mono" font-size="8" text-anchor="middle" x="157" y="44">SessionEnd</text>
+<rect class="breathe" fill="none" height="30" rx="7" stroke="#C7C2D0" style="animation-delay:.4s" width="86" x="20" y="66"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="8" text-anchor="middle" x="63" y="86">PreCompact</text>
+<rect class="breathe" fill="none" height="30" rx="7" stroke="#F2B45C" style="animation-delay:.6s" width="86" x="114" y="66"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="8" text-anchor="middle" x="157" y="86">Notification</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; só Pre e Stop travam de verdade" data-fig="5">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="30" rx="7" stroke="#F2B45C" width="70" x="30" y="30"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="65" y="50">Pre</text>
+<rect class="breathe" fill="none" height="30" rx="7" stroke="#F2B45C" style="animation-delay:.3s" width="70" x="120" y="30"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="155" y="50">Stop</text>
+<text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="84">travam (exit 2)</text>
+<line stroke="#37324a" stroke-width="1" x1="20" x2="200" y1="120" y2="120"></line>
+<text fill="#6C6580" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="150">os outros seis: nunca travam</text>
+</svg>
+</div>
+</div>
+<p class="railcap"></p>
+<div class="steps-ind"></div>
+<p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
+</div></aside>
+</div>
 <nav class="lnav"><a href="#aula-2">← Aula 2</a><a href="#aula-4">Aula 4 · O que o hook recebe →</a></nav>
 <footer>Aula 3 de 5 · Trilha 01 · Fundamentos · INEMA.CLUB PRO</footer>
-
-<script type="application/json" id="cards-3">
+<script id="cards-3" type="application/json">
 [
   {"front":"Qual evento dispara ANTES de qualquer ferramenta executar?","back":"PreToolUse — e é um dos dois únicos que bloqueiam de verdade (exit 2)."},
   {"front":"Qual evento dispara quando VOCÊ envia uma mensagem?","back":"UserPromptSubmit, antes de o Claude processá-la."},
@@ -769,106 +731,100 @@ file=$(jq -r '.tool_input.file_path')</pre>
 ]
 </script>
 </section>
-
 <!-- ===================== VIEW: AULA 4 ===================== -->
-<section class="view" id="v-aula-4" data-aula="4">
+<section class="view" data-aula="4" id="v-aula-4">
 <header class="hero"><div class="hero-inner">
-  <div>
-    <p class="kicker">Trilha 01 · Aula 4 · Iniciante</p>
-    <h1>O que o<br>hook <em>recebe</em></h1>
-    <p class="lead">Todo hook começa igual: um JSON entra pela entrada padrão. Aprenda a ler esse payload — os campos que sempre estão lá, e os que mudam com o evento.</p>
-    <p class="cue"><span class="arw">↓</span> role para estudar</p>
-  </div>
-  <div class="herofig">
-    <svg viewBox="0 0 300 240" fill="none" aria-hidden="true">
-      <rect x="30" y="50" width="140" height="110" rx="12" fill="#15131d" stroke="#37324a" stroke-width="1.5"/>
-      <text x="44" y="74" font-family="Space Mono, monospace" font-size="10" fill="#948DA6">{ session_id</text>
-      <text x="44" y="92" font-family="Space Mono, monospace" font-size="10" fill="#7CE0C6">  tool_name</text>
-      <text x="44" y="110" font-family="Space Mono, monospace" font-size="10" fill="#7CE0C6">  tool_input</text>
-      <text x="44" y="128" font-family="Space Mono, monospace" font-size="10" fill="#948DA6">  cwd … }</text>
-      <text x="100" y="146" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#6C6580">stdin</text>
-      <path class="pulse" d="M172 105 H212" stroke="#7CE0C6" stroke-width="2"/><path d="M212 99 l10 6 -10 6z" fill="#7CE0C6"/>
-      <rect x="224" y="86" width="52" height="38" rx="10" fill="#221f2e" stroke="#37324a" stroke-width="1.5"/><text x="250" y="110" text-anchor="middle" font-family="Space Mono, monospace" font-size="13" fill="#7CE0C6">jq</text>
-      <text x="150" y="200" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="16" fill="#C7C2D0">tudo chega por stdin</text>
-    </svg>
-  </div>
+<div>
+<p class="kicker">Trilha 01 · Aula 4 · Iniciante</p>
+<h1>O que o<br/>hook <em>recebe</em></h1>
+<p class="lead">Todo hook começa igual: um JSON entra pela entrada padrão. Aprenda a ler esse payload — os campos que sempre estão lá, e os que mudam com o evento.</p>
+<p class="cue"><span class="arw">↓</span> role para estudar</p>
+</div>
+<div class="herofig">
+<svg aria-hidden="true" fill="none" viewbox="0 0 300 240">
+<rect fill="#15131d" height="110" rx="12" stroke="#37324a" stroke-width="1.5" width="140" x="30" y="50"></rect>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="10" x="44" y="74">{ session_id</text>
+<text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="10" x="44" y="92">  tool_name</text>
+<text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="10" x="44" y="110">  tool_input</text>
+<text fill="#948DA6" font-family="Space Mono, monospace" font-size="10" x="44" y="128">  cwd … }</text>
+<text fill="#6C6580" font-family="Space Mono, monospace" font-size="9" text-anchor="middle" x="100" y="146">stdin</text>
+<path class="pulse" d="M172 105 H212" stroke="#7CE0C6" stroke-width="2"></path><path d="M212 99 l10 6 -10 6z" fill="#7CE0C6"></path>
+<rect fill="#221f2e" height="38" rx="10" stroke="#37324a" stroke-width="1.5" width="52" x="224" y="86"></rect><text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="13" text-anchor="middle" x="250" y="110">jq</text>
+<text fill="#C7C2D0" font-family="Newsreader, serif" font-size="16" font-style="italic" text-anchor="middle" x="150" y="200">tudo chega por stdin</text>
+</svg>
+</div>
 </div></header>
-
 <div class="layout">
-  <div class="col">
-    <section class="step" data-fig="1">
-      <h2><span class="n">01</span> Tudo chega por stdin (JSON)</h2>
-      <p>Não importa o evento: quando um hook dispara, o Claude Code monta um objeto <b>JSON</b> com o contexto daquele momento e entrega pela <b class="gterm" tabindex="0" data-def="Entrada padrão: o canal por onde o Claude Code entrega o JSON de contexto ao seu comando. Você lê com cat, jq, ou json.load(sys.stdin) em Python.">entrada padrão</b> (stdin) do seu comando. Seu script lê esse texto — com <code>cat</code>, <code>jq</code>, um <code>json.load(sys.stdin)</code> em Python — e decide o que fazer.</p>
-      <p>Uma consequência prática: hooks <b>não podem ser interativos</b>. Eles recebem tudo de uma vez, no início, e respondem de uma vez, no fim (por exit code ou por um JSON impresso). Não dá pra "perguntar" nada no meio do caminho.</p>
-      <div class="mobfig" data-mobfig="1"></div>
-      <button class="readbtn" data-read="s1">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="2">
-      <h2><span class="n">02</span> Os campos comuns</h2>
-      <p>Quatro campos aparecem em <b>todo</b> hook, não importa o evento:</p>
-      <ul>
-        <li><b class="gterm" tabindex="0" data-def="Identifica a sessão atual do Claude Code. Útil pra correlacionar logs de vários hooks na mesma conversa.">session_id</b> — identifica a sessão atual.</li>
-        <li><code>cwd</code> — o diretório de trabalho no momento.</li>
-        <li><b class="gterm" tabindex="0" data-def="Caminho do arquivo de transcript da conversa. Dá pra ler o histórico completo a partir daqui, se o hook precisar de mais contexto do que o payload traz.">transcript_path</b> — caminho pro arquivo com o histórico da conversa.</li>
-        <li><b class="gterm" tabindex="0" data-def="Diz qual evento disparou o hook (ex.: 'PreToolUse', 'Stop'). Útil quando o mesmo script atende mais de um evento.">hook_event_name</b> — diz qual evento é esse (útil se o mesmo script atende mais de um evento).</li>
-      </ul>
-      <p>Pense neles como o <b>envelope</b>: chega sempre, e te orienta antes mesmo de olhar o resto do conteúdo.</p>
-      <div class="mobfig" data-mobfig="2"></div>
-      <div class="quiz" data-answer="b">
-        <p class="qk">Teste-se</p>
-        <p class="q">Qual destes campos aparece em QUALQUER hook, seja qual for o evento?</p>
-        <button class="opt" data-k="a">tool_response</button>
-        <button class="opt" data-k="b" data-fb="session_id, cwd, transcript_path e hook_event_name são o envelope comum — chegam sempre. tool_response só existe em PostToolUse.">session_id</button>
-        <button class="opt" data-k="c">notification_message</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s2">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="3">
-      <h2><span class="n">03</span> tool_input e tool_response</h2>
-      <p>Fora o envelope comum, o resto do JSON muda com o evento. Nos eventos de ferramenta, o par mais importante é:</p>
-      <ul>
-        <li><b class="gterm" tabindex="0" data-def="O que a ferramenta vai receber (ex.: o comando do Bash, o file_path de um Edit). Presente em PreToolUse e PostToolUse — mas NÃO em SessionStart.">tool_input</b> — o que a ferramenta vai receber. Presente em <code>PreToolUse</code> <i>e</i> <code>PostToolUse</code>.</li>
-        <li><b class="gterm" tabindex="0" data-def="O resultado da ferramenta depois de ela rodar. SÓ existe em PostToolUse — em PreToolUse a ferramenta ainda não rodou, então não há resposta ainda.">tool_response</b> — o resultado depois da ferramenta rodar. Só existe em <code>PostToolUse</code> — em <code>PreToolUse</code> a ferramenta ainda nem rodou.</li>
-      </ul>
-      <p>Outros eventos trazem seus próprios campos: <code>Notification</code> vem com <code>notification_type</code> e <code>notification_message</code>; <code>SessionStart</code> não traz nenhum dado de ferramenta (não tem o que trazer — nada rodou ainda). Sempre olhe o <code>hook_event_name</code> antes de assumir que um campo vai estar lá.</p>
-      <div class="mobfig" data-mobfig="3"></div>
-      <div class="quiz" data-answer="c">
-        <p class="qk">Teste-se</p>
-        <p class="q">Por que o campo <code>tool_response</code> não aparece no JSON de um <code>PreToolUse</code>?</p>
-        <button class="opt" data-k="a">é um bug conhecido</button>
-        <button class="opt" data-k="b">porque PreToolUse nunca recebe tool_input também</button>
-        <button class="opt" data-k="c" data-fb="PreToolUse dispara ANTES da ferramenta rodar — não existe resposta ainda pra entregar. Ela só aparece no PostToolUse.">a ferramenta ainda não rodou nesse momento — não existe resposta ainda</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s3">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="4">
-      <h2><span class="n">04</span> Ler com jq</h2>
-      <p>Na prática, três comandos resolvem quase tudo:</p>
-      <pre><span class="c"># nome da ferramenta</span>
+<div class="col">
+<section class="step" data-fig="1">
+<h2><span class="n">01</span> Tudo chega por stdin (JSON)</h2>
+<p>Não importa o evento: quando um hook dispara, o Claude Code monta um objeto <b>JSON</b> com o contexto daquele momento e entrega pela <b class="gterm" data-def="Entrada padrão: o canal por onde o Claude Code entrega o JSON de contexto ao seu comando. Você lê com cat, jq, ou json.load(sys.stdin) em Python." tabindex="0">entrada padrão</b> (stdin) do seu comando. Seu script lê esse texto — com <code>cat</code>, <code>jq</code>, um <code>json.load(sys.stdin)</code> em Python — e decide o que fazer.</p>
+<p>Uma consequência prática: hooks <b>não podem ser interativos</b>. Eles recebem tudo de uma vez, no início, e respondem de uma vez, no fim (por exit code ou por um JSON impresso). Não dá pra "perguntar" nada no meio do caminho.</p>
+<div class="mobfig" data-mobfig="1"></div>
+<button class="readbtn" data-read="s1">marcar como lido</button>
+</section>
+<section class="step" data-fig="2">
+<h2><span class="n">02</span> Os campos comuns</h2>
+<p>Quatro campos aparecem em <b>todo</b> hook, não importa o evento:</p>
+<ul>
+<li><b class="gterm" data-def="Identifica a sessão atual do Claude Code. Útil pra correlacionar logs de vários hooks na mesma conversa." tabindex="0">session_id</b> — identifica a sessão atual.</li>
+<li><code>cwd</code> — o diretório de trabalho no momento.</li>
+<li><b class="gterm" data-def="Caminho do arquivo de transcript da conversa. Dá pra ler o histórico completo a partir daqui, se o hook precisar de mais contexto do que o payload traz." tabindex="0">transcript_path</b> — caminho pro arquivo com o histórico da conversa.</li>
+<li><b class="gterm" data-def="Diz qual evento disparou o hook (ex.: 'PreToolUse', 'Stop'). Útil quando o mesmo script atende mais de um evento." tabindex="0">hook_event_name</b> — diz qual evento é esse (útil se o mesmo script atende mais de um evento).</li>
+</ul>
+<p>Pense neles como o <b>envelope</b>: chega sempre, e te orienta antes mesmo de olhar o resto do conteúdo.</p>
+<div class="mobfig" data-mobfig="2"></div>
+<div class="quiz" data-answer="b">
+<p class="qk">Teste-se</p>
+<p class="q">Qual destes campos aparece em QUALQUER hook, seja qual for o evento?</p>
+<button class="opt" data-k="a">tool_response</button>
+<button class="opt" data-fb="session_id, cwd, transcript_path e hook_event_name são o envelope comum — chegam sempre. tool_response só existe em PostToolUse." data-k="b">session_id</button>
+<button class="opt" data-k="c">notification_message</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s2">marcar como lido</button>
+</section>
+<section class="step" data-fig="3">
+<h2><span class="n">03</span> tool_input e tool_response</h2>
+<p>Fora o envelope comum, o resto do JSON muda com o evento. Nos eventos de ferramenta, o par mais importante é:</p>
+<ul>
+<li><b class="gterm" data-def="O que a ferramenta vai receber (ex.: o comando do Bash, o file_path de um Edit). Presente em PreToolUse e PostToolUse — mas NÃO em SessionStart." tabindex="0">tool_input</b> — o que a ferramenta vai receber. Presente em <code>PreToolUse</code> <i>e</i> <code>PostToolUse</code>.</li>
+<li><b class="gterm" data-def="O resultado da ferramenta depois de ela rodar. SÓ existe em PostToolUse — em PreToolUse a ferramenta ainda não rodou, então não há resposta ainda." tabindex="0">tool_response</b> — o resultado depois da ferramenta rodar. Só existe em <code>PostToolUse</code> — em <code>PreToolUse</code> a ferramenta ainda nem rodou.</li>
+</ul>
+<p>Outros eventos trazem seus próprios campos: <code>Notification</code> vem com <code>notification_type</code> e <code>notification_message</code>; <code>SessionStart</code> não traz nenhum dado de ferramenta (não tem o que trazer — nada rodou ainda). Sempre olhe o <code>hook_event_name</code> antes de assumir que um campo vai estar lá.</p>
+<div class="mobfig" data-mobfig="3"></div>
+<div class="quiz" data-answer="c">
+<p class="qk">Teste-se</p>
+<p class="q">Por que o campo <code>tool_response</code> não aparece no JSON de um <code>PreToolUse</code>?</p>
+<button class="opt" data-k="a">é um bug conhecido</button>
+<button class="opt" data-k="b">porque PreToolUse nunca recebe tool_input também</button>
+<button class="opt" data-fb="PreToolUse dispara ANTES da ferramenta rodar — não existe resposta ainda pra entregar. Ela só aparece no PostToolUse." data-k="c">a ferramenta ainda não rodou nesse momento — não existe resposta ainda</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s3">marcar como lido</button>
+</section>
+<section class="step" data-fig="4">
+<h2><span class="n">04</span> Ler com jq</h2>
+<p>Na prática, três comandos resolvem quase tudo:</p>
+<pre><span class="c"># nome da ferramenta</span>
 jq -r '.tool_name'
 <span class="c"># o comando que o Bash ia rodar</span>
 jq -r '.tool_input.command'
 <span class="c"># o arquivo que foi editado</span>
 jq -r '.tool_input.file_path'</pre>
-      <p>Pra explorar um payload inteiro enquanto você aprende, <code>jq .</code> (sem filtro) imprime tudo formatado e legível — bom pra debugar um hook novo antes de escrever o filtro certo.</p>
-      <div class="mobfig" data-mobfig="4"></div>
-      <details>
-        <summary>Indo mais fundo</summary>
-        <p>Sem <code>jq</code> instalado, dá pra ler o mesmo JSON em Python: <code>import sys, json; data = json.load(sys.stdin)</code>, e depois <code>data.get("tool_name")</code>. Mais verboso, mas roda em qualquer máquina com Python.</p>
-      </details>
-      <button class="readbtn" data-read="s4">marcar como lido</button>
-    </section>
-
-    <section class="practice" data-practice="p4">
-      <p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
-      <h3 class="ph">Logue tool_name + command com jq</h3>
-      <p class="pgoal">Grave, por extenso, qual ferramenta rodou e qual comando ela recebeu — direto do JSON do stdin. ~5 min, seguro (só observa).</p>
-      <div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
+<p>Pra explorar um payload inteiro enquanto você aprende, <code>jq .</code> (sem filtro) imprime tudo formatado e legível — bom pra debugar um hook novo antes de escrever o filtro certo.</p>
+<div class="mobfig" data-mobfig="4"></div>
+<details>
+<summary>Indo mais fundo</summary>
+<p>Sem <code>jq</code> instalado, dá pra ler o mesmo JSON em Python: <code>import sys, json; data = json.load(sys.stdin)</code>, e depois <code>data.get("tool_name")</code>. Mais verboso, mas roda em qualquer máquina com Python.</p>
+</details>
+<button class="readbtn" data-read="s4">marcar como lido</button>
+</section>
+<section class="practice" data-practice="p4">
+<p class="pk">Pratique agora <span class="pcount">0/4 feito</span></p>
+<h3 class="ph">Logue tool_name + command com jq</h3>
+<p class="pgoal">Grave, por extenso, qual ferramenta rodou e qual comando ela recebeu — direto do JSON do stdin. ~5 min, seguro (só observa).</p>
+<div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
   <span class="k">"hooks"</span>: {
     <span class="k">"PreToolUse"</span>: [
       {
@@ -880,66 +836,63 @@ jq -r '.tool_input.file_path'</pre>
     ]
   }
 }</pre></div>
-      <ol class="psteps">
-        <li><label><input type="checkbox" data-ptask="1"> Cole o bloco no <code>.claude/settings.json</code> e salve.</label></li>
-        <li><label><input type="checkbox" data-ptask="2"> Peça ao Claude pra rodar um comando (ex.: <code>ls -la</code>).</label></li>
-        <li><label><input type="checkbox" data-ptask="3"> Rode <code>cat .claude/tool.log</code> — apareceu "Bash ls -la"?</label></li>
-        <li><label><input type="checkbox" data-ptask="4"> Troque o filtro pra também mostrar o <code>cwd</code> (dica: some mais um <code>+ " " + .cwd</code>).</label></li>
-      </ol>
-      <p class="pdone">✓ Você foi do payload bruto até um log legível com um filtro de uma linha. É essa a distância real entre "chegou um JSON" e "meu hook decide algo com ele".</p>
-    </section>
-  </div>
-
-  <aside class="rail"><div class="railsticky">
-    <div class="figstage">
-      <div class="fig on" data-fig="1" data-cap="<b>Fig.</b> tudo chega por stdin, em JSON">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="24" y="50" width="90" height="100" rx="10" fill="#15131d" stroke="#37324a"/>
-          <text x="34" y="72" font-family="Space Mono" font-size="8" fill="#948DA6">{ …</text>
-          <text x="34" y="90" font-family="Space Mono" font-size="8" fill="#7CE0C6">  json</text>
-          <text x="34" y="108" font-family="Space Mono" font-size="8" fill="#948DA6">  … }</text>
-          <text x="69" y="136" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#6C6580">stdin</text>
-          <path class="breathe" d="M118 100 H150" stroke="#7CE0C6" stroke-width="2"/><path d="M150 94 l10 6 -10 6z" fill="#7CE0C6"/>
-          <rect x="162" y="82" width="42" height="36" rx="8" fill="none" stroke="#7CE0C6"/><text x="183" y="105" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">hook</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="2" data-cap="<b>Fig.</b> o envelope comum: sempre presente">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="30" y="24" width="160" height="28" rx="7" fill="none" stroke="#7CE0C6"/><text x="110" y="43" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">session_id</text>
-          <rect class="breathe" x="30" y="60" width="160" height="28" rx="7" fill="none" stroke="#7CE0C6" style="animation-delay:.2s"/><text x="110" y="79" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">cwd</text>
-          <rect class="breathe" x="30" y="96" width="160" height="28" rx="7" fill="none" stroke="#7CE0C6" style="animation-delay:.4s"/><text x="110" y="115" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">transcript_path</text>
-          <rect class="breathe" x="30" y="132" width="160" height="28" rx="7" fill="none" stroke="#7CE0C6" style="animation-delay:.6s"/><text x="110" y="151" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">hook_event_name</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="3" data-cap="<b>Fig.</b> tool_input (antes) → tool_response (depois)">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="20" y="82" width="70" height="36" rx="8" fill="none" stroke="#7CE0C6"/><text x="55" y="105" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">tool_input</text>
-          <text x="55" y="134" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#948DA6">Pre + Post</text>
-          <path class="breathe" d="M96 100 H124" stroke="#37324a" stroke-width="2"/><path d="M124 94 l10 6 -10 6z" fill="#37324a"/>
-          <rect x="132" y="82" width="70" height="36" rx="8" fill="none" stroke="#F2B45C"/><text x="167" y="105" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">tool_response</text>
-          <text x="167" y="134" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#948DA6">só Post</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="4" data-cap="<b>Fig.</b> jq lê o campo que importa">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="20" y="80" width="52" height="40" rx="8" fill="#15131d" stroke="#37324a"/><text x="46" y="104" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#948DA6">stdin</text>
-          <path class="breathe" d="M76 100 H104" stroke="#7CE0C6" stroke-width="2"/><path d="M104 94 l9 6 -9 6z" fill="#7CE0C6"/>
-          <rect x="116" y="80" width="40" height="40" rx="8" fill="#221f2e" stroke="#37324a"/><text x="136" y="104" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#7CE0C6">jq</text>
-          <path class="breathe" d="M160 100 H184" stroke="#7CE0C6" stroke-width="2" style="animation-delay:.4s"/><path d="M184 94 l9 6 -9 6z" fill="#7CE0C6"/>
-          <text x="200" y="104" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">valor</text>
-        </svg>
-      </div>
-    </div>
-    <p class="railcap"></p>
-    <div class="steps-ind"></div>
-    <p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
-  </div></aside>
+<ol class="psteps">
+<li><label><input data-ptask="1" type="checkbox"/> Cole o bloco no <code>.claude/settings.json</code> e salve.</label></li>
+<li><label><input data-ptask="2" type="checkbox"/> Peça ao Claude pra rodar um comando (ex.: <code>ls -la</code>).</label></li>
+<li><label><input data-ptask="3" type="checkbox"/> Rode <code>cat .claude/tool.log</code> — apareceu "Bash ls -la"?</label></li>
+<li><label><input data-ptask="4" type="checkbox"/> Troque o filtro pra também mostrar o <code>cwd</code> (dica: some mais um <code>+ " " + .cwd</code>).</label></li>
+</ol>
+<p class="pdone">✓ Você foi do payload bruto até um log legível com um filtro de uma linha. É essa a distância real entre "chegou um JSON" e "meu hook decide algo com ele".</p>
+</section>
 </div>
-
+<aside class="rail"><div class="railsticky">
+<div class="figstage">
+<div class="fig on" data-cap="&lt;b&gt;Fig.&lt;/b&gt; tudo chega por stdin, em JSON" data-fig="1">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="#15131d" height="100" rx="10" stroke="#37324a" width="90" x="24" y="50"></rect>
+<text fill="#948DA6" font-family="Space Mono" font-size="8" x="34" y="72">{ …</text>
+<text fill="#7CE0C6" font-family="Space Mono" font-size="8" x="34" y="90">  json</text>
+<text fill="#948DA6" font-family="Space Mono" font-size="8" x="34" y="108">  … }</text>
+<text fill="#6C6580" font-family="Space Mono" font-size="8" text-anchor="middle" x="69" y="136">stdin</text>
+<path class="breathe" d="M118 100 H150" stroke="#7CE0C6" stroke-width="2"></path><path d="M150 94 l10 6 -10 6z" fill="#7CE0C6"></path>
+<rect fill="none" height="36" rx="8" stroke="#7CE0C6" width="42" x="162" y="82"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="183" y="105">hook</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; o envelope comum: sempre presente" data-fig="2">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="28" rx="7" stroke="#7CE0C6" width="160" x="30" y="24"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="43">session_id</text>
+<rect class="breathe" fill="none" height="28" rx="7" stroke="#7CE0C6" style="animation-delay:.2s" width="160" x="30" y="60"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="79">cwd</text>
+<rect class="breathe" fill="none" height="28" rx="7" stroke="#7CE0C6" style="animation-delay:.4s" width="160" x="30" y="96"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="115">transcript_path</text>
+<rect class="breathe" fill="none" height="28" rx="7" stroke="#7CE0C6" style="animation-delay:.6s" width="160" x="30" y="132"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="110" y="151">hook_event_name</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; tool_input (antes) → tool_response (depois)" data-fig="3">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="none" height="36" rx="8" stroke="#7CE0C6" width="70" x="20" y="82"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="55" y="105">tool_input</text>
+<text fill="#948DA6" font-family="Space Mono" font-size="8" text-anchor="middle" x="55" y="134">Pre + Post</text>
+<path class="breathe" d="M96 100 H124" stroke="#37324a" stroke-width="2"></path><path d="M124 94 l10 6 -10 6z" fill="#37324a"></path>
+<rect fill="none" height="36" rx="8" stroke="#F2B45C" width="70" x="132" y="82"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="167" y="105">tool_response</text>
+<text fill="#948DA6" font-family="Space Mono" font-size="8" text-anchor="middle" x="167" y="134">só Post</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; jq lê o campo que importa" data-fig="4">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="#15131d" height="40" rx="8" stroke="#37324a" width="52" x="20" y="80"></rect><text fill="#948DA6" font-family="Space Mono" font-size="9" text-anchor="middle" x="46" y="104">stdin</text>
+<path class="breathe" d="M76 100 H104" stroke="#7CE0C6" stroke-width="2"></path><path d="M104 94 l9 6 -9 6z" fill="#7CE0C6"></path>
+<rect fill="#221f2e" height="40" rx="8" stroke="#37324a" width="40" x="116" y="80"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" text-anchor="middle" x="136" y="104">jq</text>
+<path class="breathe" d="M160 100 H184" stroke="#7CE0C6" stroke-width="2" style="animation-delay:.4s"></path><path d="M184 94 l9 6 -9 6z" fill="#7CE0C6"></path>
+<text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="200" y="104">valor</text>
+</svg>
+</div>
+</div>
+<p class="railcap"></p>
+<div class="steps-ind"></div>
+<p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
+</div></aside>
+</div>
 <nav class="lnav"><a href="#aula-3">← Aula 3</a><a href="#aula-5">Aula 5 · Como o hook responde →</a></nav>
 <footer>Aula 4 de 5 · Trilha 01 · Fundamentos · INEMA.CLUB PRO</footer>
-
-<script type="application/json" id="cards-4">
+<script id="cards-4" type="application/json">
 [
   {"front":"Como o Claude Code entrega o contexto a um hook?","back":"Um JSON pela entrada padrão (stdin) do comando."},
   {"front":"Quais quatro campos aparecem em QUALQUER hook?","back":"session_id, cwd, transcript_path e hook_event_name."},
@@ -949,115 +902,109 @@ jq -r '.tool_input.file_path'</pre>
 ]
 </script>
 </section>
-
 <!-- ===================== VIEW: AULA 5 ===================== -->
-<section class="view" id="v-aula-5" data-aula="5">
+<section class="view" data-aula="5" id="v-aula-5">
 <header class="hero"><div class="hero-inner">
-  <div>
-    <p class="kicker">Trilha 01 · Aula 5 · Iniciante</p>
-    <h1>Como o hook<br><em>responde</em></h1>
-    <p class="lead">Exit code é o sinal simples. Mas um hook também pode devolver um JSON — e explicar, com um motivo, a decisão que tomou.</p>
-    <p class="cue"><span class="arw">↓</span> role para estudar</p>
-  </div>
-  <div class="herofig">
-    <svg viewBox="0 0 300 240" fill="none" aria-hidden="true">
-      <rect x="30" y="90" width="80" height="60" rx="10" fill="#15131d" stroke="#37324a" stroke-width="1.5"/><text x="70" y="124" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#948DA6">hook</text>
-      <path class="pulse" d="M110 108 H160" stroke="#7CE0C6" stroke-width="2"/><path d="M160 102 l10 6 -10 6z" fill="#7CE0C6"/>
-      <text x="220" y="94" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#7CE0C6">exit code</text>
-      <path class="pulse" d="M110 132 H160" stroke="#F2B45C" stroke-width="2" style="animation-delay:.4s"/><path d="M160 126 l10 6 -10 6z" fill="#F2B45C"/>
-      <text x="220" y="150" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#F2B45C">JSON</text>
-      <text x="150" y="204" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="16" fill="#C7C2D0">dois jeitos de responder</text>
-    </svg>
-  </div>
+<div>
+<p class="kicker">Trilha 01 · Aula 5 · Iniciante</p>
+<h1>Como o hook<br/><em>responde</em></h1>
+<p class="lead">Exit code é o sinal simples. Mas um hook também pode devolver um JSON — e explicar, com um motivo, a decisão que tomou.</p>
+<p class="cue"><span class="arw">↓</span> role para estudar</p>
+</div>
+<div class="herofig">
+<svg aria-hidden="true" fill="none" viewbox="0 0 300 240">
+<rect fill="#15131d" height="60" rx="10" stroke="#37324a" stroke-width="1.5" width="80" x="30" y="90"></rect><text fill="#948DA6" font-family="Space Mono, monospace" font-size="11" text-anchor="middle" x="70" y="124">hook</text>
+<path class="pulse" d="M110 108 H160" stroke="#7CE0C6" stroke-width="2"></path><path d="M160 102 l10 6 -10 6z" fill="#7CE0C6"></path>
+<text fill="#7CE0C6" font-family="Space Mono, monospace" font-size="11" text-anchor="middle" x="220" y="94">exit code</text>
+<path class="pulse" d="M110 132 H160" stroke="#F2B45C" stroke-width="2" style="animation-delay:.4s"></path><path d="M160 126 l10 6 -10 6z" fill="#F2B45C"></path>
+<text fill="#F2B45C" font-family="Space Mono, monospace" font-size="11" text-anchor="middle" x="220" y="150">JSON</text>
+<text fill="#C7C2D0" font-family="Newsreader, serif" font-size="16" font-style="italic" text-anchor="middle" x="150" y="204">dois jeitos de responder</text>
+</svg>
+</div>
 </div></header>
-
 <div class="layout">
-  <div class="col">
-    <section class="step" data-fig="1">
-      <h2><span class="n">01</span> Dois jeitos de responder</h2>
-      <p>Um hook fala de volta com o Claude Code de duas formas, que podem se combinar:</p>
-      <ul>
-        <li><b>Exit code</b> — o sinal mais simples: um número. Rápido de escrever, cobre a maioria dos casos.</li>
-        <li><b>JSON no stdout</b> — quando o número não basta. Você imprime um objeto com uma decisão explícita, um <b>motivo</b> em texto, e ajustes finos de comportamento.</li>
-      </ul>
-      <p>Comece sempre pelo exit code — é o caminho rápido das aulas anteriores. Migre pro JSON quando precisar de nuance: pedir <b>confirmação</b> em vez de barrar, ou explicar <b>por quê</b> de um jeito mais rico do que uma linha no stderr.</p>
-      <div class="mobfig" data-mobfig="1"></div>
-      <button class="readbtn" data-read="s1">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="2">
-      <h2><span class="n">02</span> Os exit codes</h2>
-      <p>Três faixas de código, três comportamentos bem diferentes:</p>
-      <ul>
-        <li><code>0</code> — sucesso, segue normalmente.</li>
-        <li><b class="gterm" tabindex="0" data-def="Bloqueia a ação — mas só em PreToolUse (barra a ferramenta) e Stop (barra o fim do turno). O que você imprime no stderr vira o motivo mostrado ao Claude.">exit 2</b> — bloqueia, mas <b>só</b> em <code>PreToolUse</code> e <code>Stop</code>. O que você imprime no <code>stderr</code> vira o motivo.</li>
-        <li><code>1</code>, <code>3</code> ou mais — erro <b>não-bloqueante</b>: a ação segue (fail-open). Seu hook quebrou, mas o Claude não trava por causa disso.</li>
-      </ul>
-      <p>Esse último ponto é deliberado: um hook malformado não devia conseguir travar o Claude Code inteiro. Prefira <b>falhar aberto</b> — se seu script tiver um bug, o pior cenário é o hook não fazer nada, não é o Claude ficar parado.</p>
-      <div class="mobfig" data-mobfig="2"></div>
-      <details>
-        <summary>Indo mais fundo</summary>
-        <p>Esse princípio se chama <b>fail-open</b>: no seu script, sempre tenha um caminho de saída garantido (um <code>trap</code> no shell, um <code>try/except</code> em Python) que devolve <code>exit 0</code> se algo inesperado acontecer. Um hook de segurança que trava sozinho é pior do que nenhum hook.</p>
-      </details>
-      <div class="quiz" data-answer="b">
-        <p class="qk">Teste-se</p>
-        <p class="q">Um hook <code>Notification</code> sai com <code>exit 1</code> por um bug no script. O que acontece?</p>
-        <button class="opt" data-k="a">a sessão trava esperando o hook</button>
-        <button class="opt" data-k="b" data-fb="Qualquer código diferente de 0 e de 2 (em Pre/Stop) é erro não-bloqueante: o fluxo segue normalmente, fail-open.">é tratado como erro não-bloqueante; o fluxo continua normalmente</button>
-        <button class="opt" data-k="c">o Claude é notificado do bug e para tudo</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s2">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="3">
-      <h2><span class="n">03</span> JSON de saída</h2>
-      <p>Em vez de só um exit code, o hook pode imprimir um <b>JSON</b> no stdout com uma decisão mais expressiva:</p>
-      <pre>{
+<div class="col">
+<section class="step" data-fig="1">
+<h2><span class="n">01</span> Dois jeitos de responder</h2>
+<p>Um hook fala de volta com o Claude Code de duas formas, que podem se combinar:</p>
+<ul>
+<li><b>Exit code</b> — o sinal mais simples: um número. Rápido de escrever, cobre a maioria dos casos.</li>
+<li><b>JSON no stdout</b> — quando o número não basta. Você imprime um objeto com uma decisão explícita, um <b>motivo</b> em texto, e ajustes finos de comportamento.</li>
+</ul>
+<p>Comece sempre pelo exit code — é o caminho rápido das aulas anteriores. Migre pro JSON quando precisar de nuance: pedir <b>confirmação</b> em vez de barrar, ou explicar <b>por quê</b> de um jeito mais rico do que uma linha no stderr.</p>
+<div class="mobfig" data-mobfig="1"></div>
+<button class="readbtn" data-read="s1">marcar como lido</button>
+</section>
+<section class="step" data-fig="2">
+<h2><span class="n">02</span> Os exit codes</h2>
+<p>Três faixas de código, três comportamentos bem diferentes:</p>
+<ul>
+<li><code>0</code> — sucesso, segue normalmente.</li>
+<li><b class="gterm" data-def="Bloqueia a ação — mas só em PreToolUse (barra a ferramenta) e Stop (barra o fim do turno). O que você imprime no stderr vira o motivo mostrado ao Claude." tabindex="0">exit 2</b> — bloqueia, mas <b>só</b> em <code>PreToolUse</code> e <code>Stop</code>. O que você imprime no <code>stderr</code> vira o motivo.</li>
+<li><code>1</code>, <code>3</code> ou mais — erro <b>não-bloqueante</b>: a ação segue (fail-open). Seu hook quebrou, mas o Claude não trava por causa disso.</li>
+</ul>
+<p>Esse último ponto é deliberado: um hook malformado não devia conseguir travar o Claude Code inteiro. Prefira <b>falhar aberto</b> — se seu script tiver um bug, o pior cenário é o hook não fazer nada, não é o Claude ficar parado.</p>
+<div class="mobfig" data-mobfig="2"></div>
+<details>
+<summary>Indo mais fundo</summary>
+<p>Esse princípio se chama <b>fail-open</b>: no seu script, sempre tenha um caminho de saída garantido (um <code>trap</code> no shell, um <code>try/except</code> em Python) que devolve <code>exit 0</code> se algo inesperado acontecer. Um hook de segurança que trava sozinho é pior do que nenhum hook.</p>
+</details>
+<div class="quiz" data-answer="b">
+<p class="qk">Teste-se</p>
+<p class="q">Um hook <code>Notification</code> sai com <code>exit 1</code> por um bug no script. O que acontece?</p>
+<button class="opt" data-k="a">a sessão trava esperando o hook</button>
+<button class="opt" data-fb="Qualquer código diferente de 0 e de 2 (em Pre/Stop) é erro não-bloqueante: o fluxo segue normalmente, fail-open." data-k="b">é tratado como erro não-bloqueante; o fluxo continua normalmente</button>
+<button class="opt" data-k="c">o Claude é notificado do bug e para tudo</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s2">marcar como lido</button>
+</section>
+<section class="step" data-fig="3">
+<h2><span class="n">03</span> JSON de saída</h2>
+<p>Em vez de só um exit code, o hook pode imprimir um <b>JSON</b> no stdout com uma decisão mais expressiva:</p>
+<pre>{
   "decision": "approve|block",
   "reason": "string",
   "suppressOutput": false,
   "continue": true
 }</pre>
-      <p>Cada campo tem um papel:</p>
-      <ul>
-        <li><code>decision</code> — <code>"approve"</code> ou <code>"block"</code>, a versão explícita do exit code.</li>
-        <li><b class="gterm" tabindex="0" data-def="Texto que explica a decisão do hook. Aparece pro Claude (e, dependendo do caso, pro usuário) como o motivo por trás de um bloqueio ou de um pedido de confirmação.">reason</b> — o motivo, em texto — o que antes só ia pelo stderr.</li>
-        <li><code>suppressOutput</code> — esconde a saída do hook do transcript, quando ela não interessa a ninguém.</li>
-        <li><code>continue</code> — se <code>false</code>, para a sessão inteira, não só a ação atual. Use com cuidado.</li>
-      </ul>
-      <div class="mobfig" data-mobfig="3"></div>
-      <div class="quiz" data-answer="a">
-        <p class="qk">Teste-se</p>
-        <p class="q">Qual campo do JSON de saída explica, em texto, o motivo de uma decisão?</p>
-        <button class="opt" data-k="a" data-fb="reason carrega o motivo em texto — a versão estruturada do que antes ia solto pelo stderr.">reason</button>
-        <button class="opt" data-k="b">suppressOutput</button>
-        <button class="opt" data-k="c">continue</button>
-        <p class="qfb"></p>
-      </div>
-      <button class="readbtn" data-read="s3">marcar como lido</button>
-    </section>
-
-    <section class="step" data-fig="4">
-      <h2><span class="n">04</span> permissionDecision e contexto extra</h2>
-      <p>Pra decisões de ferramenta, o JSON pode ficar ainda mais fino com um bloco próprio:</p>
-      <pre>{
+<p>Cada campo tem um papel:</p>
+<ul>
+<li><code>decision</code> — <code>"approve"</code> ou <code>"block"</code>, a versão explícita do exit code.</li>
+<li><b class="gterm" data-def="Texto que explica a decisão do hook. Aparece pro Claude (e, dependendo do caso, pro usuário) como o motivo por trás de um bloqueio ou de um pedido de confirmação." tabindex="0">reason</b> — o motivo, em texto — o que antes só ia pelo stderr.</li>
+<li><code>suppressOutput</code> — esconde a saída do hook do transcript, quando ela não interessa a ninguém.</li>
+<li><code>continue</code> — se <code>false</code>, para a sessão inteira, não só a ação atual. Use com cuidado.</li>
+</ul>
+<div class="mobfig" data-mobfig="3"></div>
+<div class="quiz" data-answer="a">
+<p class="qk">Teste-se</p>
+<p class="q">Qual campo do JSON de saída explica, em texto, o motivo de uma decisão?</p>
+<button class="opt" data-fb="reason carrega o motivo em texto — a versão estruturada do que antes ia solto pelo stderr." data-k="a">reason</button>
+<button class="opt" data-k="b">suppressOutput</button>
+<button class="opt" data-k="c">continue</button>
+<p class="qfb"></p>
+</div>
+<button class="readbtn" data-read="s3">marcar como lido</button>
+</section>
+<section class="step" data-fig="4">
+<h2><span class="n">04</span> permissionDecision e contexto extra</h2>
+<p>Pra decisões de ferramenta, o JSON pode ficar ainda mais fino com um bloco próprio:</p>
+<pre>{
   "hookSpecificOutput": {
     "permissionDecision": "allow|deny|ask"
   },
   "reason": "confirmar antes de rodar em produção"
 }</pre>
-      <p>Três posturas, não duas: <b class="gterm" tabindex="0" data-def="Uma das três posturas de permissionDecision: libera a ação, sem perguntar nada.">allow</b> (libera), <b class="gterm" tabindex="0" data-def="Uma das três posturas de permissionDecision: barra a ação — equivalente, na prática, ao exit 2.">deny</b> (barra — equivalente ao exit 2) e <b class="gterm" tabindex="0" data-def="Uma das três posturas de permissionDecision: pausa e pede confirmação ao usuário, em vez de decidir sozinho.">ask</b> (pausa e <b>pergunta</b> a você, em vez de decidir sozinho). É essa terceira opção que o exit code puro não tem — nem tudo é preto no branco, e às vezes o certo é só avisar.</p>
-      <p>Alguns eventos também aceitam um <code>additionalContext</code> dentro do JSON — texto extra que entra no contexto do Claude, além da decisão em si. É como injetar uma nota de rodapé no que ele está processando.</p>
-      <div class="mobfig" data-mobfig="4"></div>
-      <button class="readbtn" data-read="s4">marcar como lido</button>
-    </section>
-
-    <section class="practice" data-practice="p5">
-      <p class="pk">Pratique agora <span class="pcount">0/4 feito</span> <span style="color:var(--faint)">· capstone</span></p>
-      <h3 class="ph">Um PreToolUse que pergunta em vez de barrar</h3>
-      <p class="pgoal">Feche a trilha fazendo um hook responder com <code>permissionDecision: "ask"</code> e um motivo — sem apagar nada. ~5 min, seguro: só pede confirmação.</p>
-      <div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
+<p>Três posturas, não duas: <b class="gterm" data-def="Uma das três posturas de permissionDecision: libera a ação, sem perguntar nada." tabindex="0">allow</b> (libera), <b class="gterm" data-def="Uma das três posturas de permissionDecision: barra a ação — equivalente, na prática, ao exit 2." tabindex="0">deny</b> (barra — equivalente ao exit 2) e <b class="gterm" data-def="Uma das três posturas de permissionDecision: pausa e pede confirmação ao usuário, em vez de decidir sozinho." tabindex="0">ask</b> (pausa e <b>pergunta</b> a você, em vez de decidir sozinho). É essa terceira opção que o exit code puro não tem — nem tudo é preto no branco, e às vezes o certo é só avisar.</p>
+<p>Alguns eventos também aceitam um <code>additionalContext</code> dentro do JSON — texto extra que entra no contexto do Claude, além da decisão em si. É como injetar uma nota de rodapé no que ele está processando.</p>
+<div class="mobfig" data-mobfig="4"></div>
+<button class="readbtn" data-read="s4">marcar como lido</button>
+</section>
+<section class="practice" data-practice="p5">
+<p class="pk">Pratique agora <span class="pcount">0/4 feito</span> <span style="color:var(--faint)">· capstone</span></p>
+<h3 class="ph">Um PreToolUse que pergunta em vez de barrar</h3>
+<p class="pgoal">Feche a trilha fazendo um hook responder com <code>permissionDecision: "ask"</code> e um motivo — sem apagar nada. ~5 min, seguro: só pede confirmação.</p>
+<div class="pcodewrap"><button class="pcopy" type="button">copiar</button><pre class="pcode">{
   <span class="k">"hooks"</span>: {
     <span class="k">"PreToolUse"</span>: [
       {
@@ -1070,60 +1017,57 @@ jq -r '.tool_input.file_path'</pre>
     ]
   }
 }</pre></div>
-      <ol class="psteps">
-        <li><label><input type="checkbox" data-ptask="1"> Cole o bloco no <code>.claude/settings.json</code> e salve.</label></li>
-        <li><label><input type="checkbox" data-ptask="2"> Peça ao Claude pra rodar <code>echo PEDECONFIRMACAO</code>.</label></li>
-        <li><label><input type="checkbox" data-ptask="3"> Veja o Claude <b>pausar e perguntar</b>, mostrando o motivo ("confirmar antes de rodar").</label></li>
-        <li><label><input type="checkbox" data-ptask="4"> Troque <code>PEDECONFIRMACAO</code> pelo padrão real que merece uma confirmação (ex.: um comando de deploy).</label></li>
-      </ol>
-      <p class="pdone">✓ Fim da trilha: seu hook não só decide (exit code) — ele explica a decisão em JSON, com <code>permissionDecision</code> e um motivo. É o mesmo <b>quando isto → roda aquilo</b> da Aula 1, só que agora o Claude entende exatamente o porquê.</p>
-    </section>
-  </div>
-
-  <aside class="rail"><div class="railsticky">
-    <div class="figstage">
-      <div class="fig on" data-fig="1" data-cap="<b>Fig.</b> exit code ou JSON — dois jeitos de responder">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect x="20" y="82" width="60" height="40" rx="8" fill="#221f2e" stroke="#37324a"/><text x="50" y="106" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#C7C2D0">hook</text>
-          <path class="breathe" d="M84 92 H120" stroke="#7CE0C6" stroke-width="2"/><path d="M120 86 l9 6 -9 6z" fill="#7CE0C6"/>
-          <text x="160" y="80" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">exit code</text>
-          <path class="breathe" d="M84 112 H120" stroke="#F2B45C" stroke-width="2" style="animation-delay:.4s"/><path d="M120 106 l9 6 -9 6z" fill="#F2B45C"/>
-          <text x="160" y="128" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">JSON</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="2" data-cap="<b>Fig.</b> 0 segue · 2 barra (Pre/Stop) · outros = fail-open">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <rect class="breathe" x="30" y="26" width="160" height="30" rx="8" fill="none" stroke="#7CE0C6"/><text x="110" y="46" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#7CE0C6">0 → segue</text>
-          <rect class="breathe" x="30" y="70" width="160" height="30" rx="8" fill="none" stroke="#F2B45C" style="animation-delay:.3s"/><text x="110" y="90" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#F2B45C">2 → barra (Pre/Stop)</text>
-          <rect class="breathe" x="30" y="114" width="160" height="30" rx="8" fill="none" stroke="#948DA6" style="animation-delay:.6s"/><text x="110" y="134" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#948DA6">outros → fail-open</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="3" data-cap="<b>Fig.</b> decision · reason · suppressOutput · continue">
-        <svg viewBox="0 0 220 210" fill="none" aria-hidden="true">
-          <rect x="30" y="18" width="160" height="26" rx="7" fill="#221f2e" stroke="#37324a"/><text x="44" y="35" font-family="Space Mono" font-size="10" fill="#7CE0C6">decision</text>
-          <rect x="30" y="52" width="160" height="26" rx="7" fill="#221f2e" stroke="#37324a"/><text x="44" y="69" font-family="Space Mono" font-size="10" fill="#C7C2D0">reason</text>
-          <rect x="30" y="86" width="160" height="26" rx="7" fill="#221f2e" stroke="#37324a"/><text x="44" y="103" font-family="Space Mono" font-size="10" fill="#948DA6">suppressOutput</text>
-          <rect class="breathe" x="30" y="120" width="160" height="26" rx="7" fill="none" stroke="#F2B45C"/><text x="44" y="137" font-family="Space Mono" font-size="10" fill="#F2B45C">continue</text>
-        </svg>
-      </div>
-      <div class="fig" data-fig="4" data-cap="<b>Fig.</b> allow · deny · ask">
-        <svg viewBox="0 0 220 200" fill="none" aria-hidden="true">
-          <circle cx="55" cy="100" r="26" fill="none" stroke="#7CE0C6"/><text x="55" y="104" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#7CE0C6">allow</text>
-          <circle cx="120" cy="100" r="26" fill="none" stroke="#F2B45C"/><text x="120" y="104" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2B45C">deny</text>
-          <circle class="breathe" cx="180" cy="60" r="18" fill="none" stroke="#C7C2D0"/><text x="180" y="64" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#C7C2D0">ask</text>
-        </svg>
-      </div>
-    </div>
-    <p class="railcap"></p>
-    <div class="steps-ind"></div>
-    <p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
-  </div></aside>
+<ol class="psteps">
+<li><label><input data-ptask="1" type="checkbox"/> Cole o bloco no <code>.claude/settings.json</code> e salve.</label></li>
+<li><label><input data-ptask="2" type="checkbox"/> Peça ao Claude pra rodar <code>echo PEDECONFIRMACAO</code>.</label></li>
+<li><label><input data-ptask="3" type="checkbox"/> Veja o Claude <b>pausar e perguntar</b>, mostrando o motivo ("confirmar antes de rodar").</label></li>
+<li><label><input data-ptask="4" type="checkbox"/> Troque <code>PEDECONFIRMACAO</code> pelo padrão real que merece uma confirmação (ex.: um comando de deploy).</label></li>
+</ol>
+<p class="pdone">✓ Fim da trilha: seu hook não só decide (exit code) — ele explica a decisão em JSON, com <code>permissionDecision</code> e um motivo. É o mesmo <b>quando isto → roda aquilo</b> da Aula 1, só que agora o Claude entende exatamente o porquê.</p>
+</section>
 </div>
-
+<aside class="rail"><div class="railsticky">
+<div class="figstage">
+<div class="fig on" data-cap="&lt;b&gt;Fig.&lt;/b&gt; exit code ou JSON — dois jeitos de responder" data-fig="1">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect fill="#221f2e" height="40" rx="8" stroke="#37324a" width="60" x="20" y="82"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="9" text-anchor="middle" x="50" y="106">hook</text>
+<path class="breathe" d="M84 92 H120" stroke="#7CE0C6" stroke-width="2"></path><path d="M120 86 l9 6 -9 6z" fill="#7CE0C6"></path>
+<text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="160" y="80">exit code</text>
+<path class="breathe" d="M84 112 H120" stroke="#F2B45C" stroke-width="2" style="animation-delay:.4s"></path><path d="M120 106 l9 6 -9 6z" fill="#F2B45C"></path>
+<text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="160" y="128">JSON</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; 0 segue · 2 barra (Pre/Stop) · outros = fail-open" data-fig="2">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#7CE0C6" width="160" x="30" y="26"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" text-anchor="middle" x="110" y="46">0 → segue</text>
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#F2B45C" style="animation-delay:.3s" width="160" x="30" y="70"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="10" text-anchor="middle" x="110" y="90">2 → barra (Pre/Stop)</text>
+<rect class="breathe" fill="none" height="30" rx="8" stroke="#948DA6" style="animation-delay:.6s" width="160" x="30" y="114"></rect><text fill="#948DA6" font-family="Space Mono" font-size="10" text-anchor="middle" x="110" y="134">outros → fail-open</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; decision · reason · suppressOutput · continue" data-fig="3">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 210">
+<rect fill="#221f2e" height="26" rx="7" stroke="#37324a" width="160" x="30" y="18"></rect><text fill="#7CE0C6" font-family="Space Mono" font-size="10" x="44" y="35">decision</text>
+<rect fill="#221f2e" height="26" rx="7" stroke="#37324a" width="160" x="30" y="52"></rect><text fill="#C7C2D0" font-family="Space Mono" font-size="10" x="44" y="69">reason</text>
+<rect fill="#221f2e" height="26" rx="7" stroke="#37324a" width="160" x="30" y="86"></rect><text fill="#948DA6" font-family="Space Mono" font-size="10" x="44" y="103">suppressOutput</text>
+<rect class="breathe" fill="none" height="26" rx="7" stroke="#F2B45C" width="160" x="30" y="120"></rect><text fill="#F2B45C" font-family="Space Mono" font-size="10" x="44" y="137">continue</text>
+</svg>
+</div>
+<div class="fig" data-cap="&lt;b&gt;Fig.&lt;/b&gt; allow · deny · ask" data-fig="4">
+<svg aria-hidden="true" fill="none" viewbox="0 0 220 200">
+<circle cx="55" cy="100" fill="none" r="26" stroke="#7CE0C6"></circle><text fill="#7CE0C6" font-family="Space Mono" font-size="9" text-anchor="middle" x="55" y="104">allow</text>
+<circle cx="120" cy="100" fill="none" r="26" stroke="#F2B45C"></circle><text fill="#F2B45C" font-family="Space Mono" font-size="9" text-anchor="middle" x="120" y="104">deny</text>
+<circle class="breathe" cx="180" cy="60" fill="none" r="18" stroke="#C7C2D0"></circle><text fill="#C7C2D0" font-family="Space Mono" font-size="9" text-anchor="middle" x="180" y="64">ask</text>
+</svg>
+</div>
+</div>
+<p class="railcap"></p>
+<div class="steps-ind"></div>
+<p class="sidenote">Grife qualquer trecho do texto para virar um <b>flashcard</b> de revisão.</p>
+</div></aside>
+</div>
 <nav class="lnav"><a href="#aula-4">← Aula 4</a><a href="curso-guardrails.html#trilha">Trilha 02 · Guardrails →</a></nav>
 <footer>Aula 5 de 5 · Trilha 01 · Fundamentos · INEMA.CLUB PRO</footer>
-
-<script type="application/json" id="cards-5">
+<script id="cards-5" type="application/json">
 [
   {"front":"Quais os dois jeitos de um hook responder?","back":"Exit code (simples) e JSON impresso no stdout (mais expressivo: decisão + motivo)."},
   {"front":"O que exit 1 ou exit 3+ significam?","back":"Erro não-bloqueante (fail-open): a ação segue normalmente, mesmo com o hook falhando."},
@@ -1133,7 +1077,6 @@ jq -r '.tool_input.file_path'</pre>
 ]
 </script>
 </section>
-
 <script src="assets/curso.js"></script>
 </body>
 </html>
